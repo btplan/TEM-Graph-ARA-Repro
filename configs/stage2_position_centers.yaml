@@ -1,0 +1,21 @@
+seed: 42
+inputs:
+  selected_images_csv: outputs/stage1/selected_images.csv
+  images_dir: data/selected_raw/images
+  position_dir: data/selected_raw/position
+  radius_dir: data/selected_raw/radius
+  positionRadius_dir: data/selected_raw/positionRadius
+outputs:
+  centers_dir: outputs/stage2/position_centers
+  overlays_dir: outputs/stage2/position_overlays
+  summary_csv: outputs/stage2/position_centers_summary.csv
+  qa_md: outputs/stage2/stage2_position_qa.md
+qa:
+  min_centers: 6
+  warn_oob_fraction: 0.0
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  skills:
+    atom_localization: ara/SKILLS/atom-localization/SKILL.md

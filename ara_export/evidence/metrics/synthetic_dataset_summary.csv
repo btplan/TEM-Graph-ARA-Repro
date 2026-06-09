@@ -1,0 +1,5 @@
+label,n_samples,n_train,n_val,n_test,label_source,total_parent_samples,total_synthetic_samples,skipped_line_defect_count,class_imbalance_warning
+normal,834,495,98,241,synthetic_assumed_normal,,,,
+point_defect_like,834,495,98,241,synthetic_intensity_depression_single_node,,,,
+line_defect_like,834,495,98,241,synthetic_intensity_depression_collinear_nodes,,,,
+__dataset__,2502,1485,294,723,synthetic,834,2502,0,

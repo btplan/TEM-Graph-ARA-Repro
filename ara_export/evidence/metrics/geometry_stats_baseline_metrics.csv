@@ -1,0 +1,7 @@
+model_name,split,accuracy,macro_precision,macro_recall,macro_f1,geometry_normal_f1,point_distortion_like_f1,line_distortion_like_f1,n_train,n_val,n_test,notes
+LogisticRegression,train,0.93131313,0.93198922,0.93131313,0.93071675,0.95677800,0.92935323,0.90601901,1485,294,723,uses_geometry_statistics_only_no_9d_intensity_features
+LogisticRegression,val,0.88095238,0.89372935,0.88095238,0.88018225,0.89090909,0.87958115,0.87005650,1485,294,723,uses_geometry_statistics_only_no_9d_intensity_features
+LogisticRegression,test,0.88796680,0.90204061,0.88796680,0.88651756,0.89259259,0.91250000,0.85446009,1485,294,723,uses_geometry_statistics_only_no_9d_intensity_features
+RandomForest,train,1.00000000,1.00000000,1.00000000,1.00000000,1.00000000,1.00000000,1.00000000,1485,294,723,uses_geometry_statistics_only_no_9d_intensity_features
+RandomForest,val,0.88775510,0.90531461,0.88775510,0.88844778,0.93684211,0.86486486,0.86363636,1485,294,723,uses_geometry_statistics_only_no_9d_intensity_features
+RandomForest,test,0.89764869,0.91506953,0.89764869,0.89858714,0.94420601,0.87339450,0.87816092,1485,294,723,uses_geometry_statistics_only_no_9d_intensity_features

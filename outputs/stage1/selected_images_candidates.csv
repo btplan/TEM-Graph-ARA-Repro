@@ -1,0 +1,13 @@
+candidate_rank,image_id,image_path,image_ext,image_size_bytes,width,height,diversity_size_bin,diversity_area_bin,selection_reason,is_final_selected,manual_review_required
+1,00005,data\external\TEM-ImageNet-v1.3\image\00005.png,.png,2102,256,256,q1_low,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+2,02269,data\external\TEM-ImageNet-v1.3\image\02269.png,.png,12508,256,256,q1_low,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+3,05900,data\external\TEM-ImageNet-v1.3\image\05900.png,.png,17508,256,256,q1_low,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+4,09435,data\external\TEM-ImageNet-v1.3\image\09435.png,.png,23612,256,256,q2_mid_low,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+5,06041,data\external\TEM-ImageNet-v1.3\image\06041.png,.png,30378,256,256,q2_mid_low,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+6,02461,data\external\TEM-ImageNet-v1.3\image\02461.png,.png,36343,256,256,q2_mid_low,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+7,06510,data\external\TEM-ImageNet-v1.3\image\06510.png,.png,41882,256,256,q3_mid_high,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+8,13158,data\external\TEM-ImageNet-v1.3\image\13158.png,.png,44884,256,256,q3_mid_high,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+9,12526,data\external\TEM-ImageNet-v1.3\image\12526.png,.png,47313,256,256,q3_mid_high,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+10,07674,data\external\TEM-ImageNet-v1.3\image\07674.png,.png,49227,256,256,q4_high,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+11,13887,data\external\TEM-ImageNet-v1.3\image\13887.png,.png,51161,256,256,q4_high,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true
+12,06927,data\external\TEM-ImageNet-v1.3\image\06927.png,.png,57076,256,256,q4_high,q1_low,"diversity proxy candidate based on file-size, image-area, and image-index spread; requires manual review",false,true

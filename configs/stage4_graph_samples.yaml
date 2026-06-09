@@ -1,0 +1,40 @@
+seed: 42
+inputs:
+  selected_images_csv: outputs/stage1/selected_images.csv
+  graph_stats_csv: outputs/stage3_corrected/graph_stats.csv
+  graphs_dir: outputs/stage3_corrected/graphs
+  images_dir: data/selected_raw/images
+outputs:
+  graph_samples_dir: outputs/stage4/graph_samples
+  graph_samples_pkl: outputs/stage4/graph_samples/graph_samples.pkl
+  graph_samples_meta_csv: outputs/stage4/graph_samples/graph_samples_meta.csv
+  graph_samples_summary_csv: outputs/stage4/graph_samples_summary.csv
+  graph_sample_examples_html: outputs/stage4/graph_sample_examples.html
+  graph_sample_examples_png: outputs/stage4/graph_sample_examples.png
+  summary_md: outputs/stage4/stage4_summary.md
+samples:
+  hop: 2
+  min_sample_nodes: 3
+  example_count: 12
+  qa_example_count: 3
+  example_crop_radius: 28
+  example_scale: 4
+  source: stage3_corrected_delaunay_graph
+labels:
+  label: unknown
+  label_source: none
+splits:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  valid_values:
+    - train
+    - val
+    - test
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  skills:
+    delaunay_graph_construction: ara/SKILLS/delaunay-graph-construction/SKILL.md
+    egnn_defect_classification: ara/SKILLS/egnn-defect-classification/SKILL.md

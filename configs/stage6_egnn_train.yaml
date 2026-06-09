@@ -1,0 +1,38 @@
+seed: 42
+inputs:
+  synthetic_graph_samples_pkl: outputs/stage5/synthetic_graph_samples.pkl
+outputs:
+  stage6_dir: outputs/stage6
+  ablation_summary_csv: outputs/stage6/egnn_ablation_summary.csv
+  training_curves_png: outputs/stage6/egnn_training_curves.png
+  ablation_barplot_png: outputs/stage6/egnn_ablation_barplot.png
+  summary_md: outputs/stage6/stage6_summary.md
+model:
+  input_dim: 9
+  hidden_dim: 6
+  n_layers: 2
+  num_classes: 3
+training:
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.01
+  batch_size: 32
+  max_epochs: 200
+  early_stopping_patience: 20
+  scheduler: ReduceLROnPlateau
+  scheduler_patience: 8
+  scheduler_factor: 0.5
+  device: cpu
+  loss: CrossEntropyLoss
+labels:
+  class_names:
+    - normal
+    - point_defect_like
+    - line_defect_like
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  claims_path: ara/CLAIMS.md
+  skills:
+    egnn_defect_classification: ara/SKILLS/egnn-defect-classification/SKILL.md

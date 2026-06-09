@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TEM Graph 工程复现组会汇报</title>
+  <style>
+    :root {
+      --blue: #12388E;
+      --black: #111111;
+      --red: #C00000;
+      --white: #FFFFFF;
+      --soft: #F5F7FB;
+      --line: #D6DCE8;
+      --muted: #5F6673;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+      background: #E9EDF5;
+      color: var(--black);
+      overflow: hidden;
+    }
+    .deck {
+      height: 100vh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    .slide {
+      width: min(100vw, 177.78vh);
+      height: min(56.25vw, 100vh);
+      margin: 0 auto;
+      background: var(--white);
+      position: relative;
+      scroll-snap-align: start;
+      overflow: hidden;
+      padding: 34px 54px 34px;
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: var(--blue);
+    }
+    .page {
+      position: absolute;
+      right: 50px;
+      top: 34px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .kicker {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 7px;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: 38px;
+      line-height: 1.16;
+      font-weight: 900;
+      max-width: 980px;
+    }
+    h2 {
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 900;
+      max-width: 1080px;
+      padding-right: 58px;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 4px;
+      background: var(--blue);
+      margin-top: 11px;
+    }
+    h3 {
+      color: var(--blue);
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .red { color: var(--red); font-weight: 900; }
+    .blue { color: var(--blue); font-weight: 900; }
+    .body {
+      margin-top: 24px;
+      height: calc(100% - 98px);
+      min-height: 0;
+    }
+    .source {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 6px;
+      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 30px;
+      height: 100%;
+      align-items: center;
+    }
+    .subtitle {
+      color: var(--blue);
+      font-size: 19px;
+      line-height: 1.45;
+      font-weight: 850;
+      margin-top: 18px;
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      height: 82%;
+    }
+    .layout-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.86fr;
+      gap: 26px;
+      height: 100%;
+      min-height: 0;
+    }
+    .layout-2.reverse {
+      grid-template-columns: 0.88fr 1.18fr;
+    }
+    .layout-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      height: 100%;
+      min-height: 0;
+    }
+    .fig {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 7px;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .fig img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .fig-wrap {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-height: 0;
+    }
+    .caption {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.32;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .note {
+      border-left: 4px solid var(--blue);
+      padding: 8px 0 8px 14px;
+      margin: 0 0 12px;
+    }
+    .note.red-note { border-left-color: var(--red); }
+    .note-title {
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+    .red-note .note-title { color: var(--red); }
+    .note p, li {
+      font-size: 14.6px;
+      line-height: 1.42;
+      font-weight: 700;
+    }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 5px 0; }
+    li::marker { color: var(--blue); }
+    .eq {
+      font-family: "Cambria Math", "Times New Roman", "Microsoft YaHei", serif;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 13px 16px;
+      font-size: 18px;
+      line-height: 1.5;
+      margin: 12px 0;
+      font-weight: 700;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12.8px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    th {
+      color: var(--blue);
+      text-align: left;
+      border-bottom: 2px solid var(--blue);
+      padding: 6px 7px;
+      font-weight: 900;
+    }
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 6px 7px;
+      vertical-align: top;
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+      margin: 18px 0 18px;
+    }
+    .pipeline span {
+      border: 1.4px solid var(--blue);
+      text-align: center;
+      padding: 10px 4px;
+      font-size: 12.2px;
+      font-weight: 900;
+      position: relative;
+    }
+    .pipeline span:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -10px;
+      width: 9px;
+      height: 2px;
+      background: var(--blue);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .metric {
+      background: var(--soft);
+      border-top: 4px solid var(--blue);
+      padding: 12px;
+      min-height: 96px;
+    }
+    .metric strong {
+      display: block;
+      color: var(--blue);
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+      font-weight: 950;
+    }
+    .metric span {
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 190px 1fr 64px;
+      gap: 12px;
+      align-items: center;
+      margin: 13px 0;
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .track {
+      height: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .fill { height: 100%; background: var(--blue); }
+    .fill.red-fill { background: var(--red); }
+    .ara-map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .ara-node {
+      border: 1px solid var(--line);
+      padding: 12px;
+      min-height: 118px;
+      background: #fff;
+    }
+    .ara-node strong {
+      display: block;
+      color: var(--blue);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .ara-node p {
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 750;
+    }
+    .navhint {
+      position: fixed;
+      right: 16px;
+      bottom: 12px;
+      background: rgba(17,17,17,.84);
+      color: #fff;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <section class="slide">
+      <div class="page">01</div>
+      <div class="hero">
+        <div>
+          <div class="kicker">复现部分组会汇报</div>
+          <h1>TEM Graph EGNN 的工程级复现</h1>
+          <p class="subtitle">替代 TEM 图像 → 原子中心 → Delaunay 图 → 局部 graph sample → synthetic 任务 → 坐标通路诊断</p>
+          <div class="eq">I → C → G=(V,E,X,R) → D<sub>synthetic</sub> → f<sub>EGNN</sub>(G)</div>
+          <p class="red" style="font-size:15px;line-height:1.45;margin-top:18px;">定位：工程级复现，不声明真实 TEM 缺陷识别性能。</p>
+        </div>
+        <div class="mini-grid">
+          <div class="fig"><img src="../../data/selected_raw/images/14167.png" alt="TEM image"></div>
+          <div class="fig"><img src="../stage2c/corrected_overlays/14167_corrected_overlay.png" alt="corrected centers"></div>
+          <div class="fig"><img src="../stage3_corrected/graph_overlays/13231_graph_overlay.png" alt="graph overlay"></div>
+          <div class="fig"><img src="../stage4/graph_sample_examples.png" alt="graph samples"></div>
+        </div>
+      </div>
+      <div class="source">图源：data/selected_raw；outputs/stage2c；outputs/stage3_corrected；outputs/stage4。</div>
+    </section>
+
+    <section class="slide">
+      <div class="page">02</div>
+      <div class="kicker">Stage Overview</div>
+      <h2>复现工作覆盖从数据筛选到 Stage 8b 诊断的完整链路</h2>
+      <div class="body">
+        <div class="pipeline">
+          <span>Stage 1<br>选图</span>
+          <span>Stage 2c<br>中心</span>
+          <span>Stage 3<br>构图</span>
+          <span>Stage 4<br>样本</span>
+          <span>Stage 5/7<br>标签</span>
+          <span>Stage 6-8b<br>诊断</span>
+        </div>
+        <div class="layout-2">
+          <div class="fig-wrap">
+            <div class="fig"><img src="../stage2b/alignment_overlays/14167_alignment_compare.png" alt="alignment diagnostic"></div>
+            <div class="caption">Stage 2b alignment diagnostic：用于确认坐标解释。</div>
+          </div>
+          <div>
+            <table>
+              <thead><tr><th>阶段</th><th>复现产物</th><th>作用</th></tr></thead>
+              <tbody>
+                <tr><td>Stage 1</td><td>selected_images.csv</td><td>确定 12 张候选图</td></tr>
+                <tr><td>Stage 2c</td><td>corrected centers</td><td>原子中心输入</td></tr>
+                <tr><td>Stage 3</td><td>Delaunay graphs</td><td>局部拓扑结构</td></tr>
+                <tr><td>Stage 4</td><td>graph samples</td><td>模型训练样本</td></tr>
+                <tr><td>Stage 5/7</td><td>synthetic labels</td><td>强度/几何通路诊断</td></tr>
+                <tr><td>Stage 8b</td><td>enhanced EGNN</td><td>坐标通路验证</td></tr>
+              </tbody>
+            </table>
+            <div class="metrics">
+              <div class="metric"><strong>12</strong><span>selected TEM images</span></div>
+              <div class="metric"><strong>958</strong><span>graph samples</span></div>
+              <div class="metric"><strong>834</strong><span>main samples</span></div>
+              <div class="metric"><strong>2502</strong><span>synthetic samples</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="source">证据：reports/stage9_reproduction_report.md；outputs/stage2b/alignment_overlays/。</div>
+    </section>
+
+    <section class="slide">
+      <div class="page">03</div>
+      <div class="kicker">Data & Centers</div>
+      <h2>数据处理不仅是选图，还包括原子中心定位与可视化 QA</h2>
+      <div class="body layout-3">
+        <div class="fig-wrap">
+          <div class="fig"><img src="../../data/selected_raw/images/13231.png" alt="raw TEM"></div>
+          <div class="caption">原始替代 TEM 图像。</div>
+        </div>
+        <div class="fig-wrap">
+          <div class="fig"><img src="../stage2c/corrected_overlays/13231_corrected_overlay.png" alt="centers overlay"></div>
+          <div class="caption">corrected centers overlay。</div>
+        </div>
+        <div>
+          <div class="note">
+            <div class="note-title">处理链路</div>
+            <ul>
+              <li>TEM ImageNet v1.3 作为替代图像来源。</li>
+              <li>position 文件作为原子中心参考。</li>
+              <li>overlay 图用于检查中心是否落在原子柱上。</li>
+            </ul>
+          </div>
+          <table>
+            <thead><tr><th>输出</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>corrected_centers</td><td>构建 Delaunay graph</td></tr>
+              <tr><td>corrected_overlays</td><td>人工 QA 证据</td></tr>
+              <tr><td>summary.csv</td><td>记录每张图状态</td></tr>
+            </tbody>
+          </table>
+          <div class="note red-note" style="margin-top:14px;">
+            <div class="note-title">边界</div>
+            <p>position 不是缺陷标签，只是原子中心参考。</p>
+          </div>
+        </div>
+      </div>
+      <div class="source">证据：data/selected_raw/images/；outputs/stage2c/corrected_overlays/。</div>
+    </section>
+
+    <section class="slide">
+      <div class="page">04</div>
+      <div class="kicker">Graph & Samples</div>
+      <h2>图构建和局部子图样本是复现原文 graph representation 的核心</h2>
+      <div class="body layout-2">
+        <div class="fig-wrap">
+          <div class="fig"><img src="../stage3_corrected/graph_overlays/13411_graph_overlay.png" alt="graph overlay"></div>
+          <div class="caption">Stage 3 corrected Delaunay graph overlay。</div>
+        </div>
+        <div>
+          <div class="eq">V=C, E=Delaunay(C), S(v)=G[N<sub>≤2</sub>(v)]</div>
+          <ul>
+            <li>节点：原子中心。</li>
+            <li>边：Delaunay 近邻关系。</li>
+            <li>样本：中心节点 hop=2 局部子图。</li>
+            <li>节点特征：3×3 patch → <span class="blue">9D feature</span>。</li>
+            <li>坐标特征：relative coordinate。</li>
+          </ul>
+          <div class="fig" style="height:185px;margin-top:12px;">
+            <img src="../stage4/graph_sample_examples.png" alt="graph sample examples">
+          </div>
+        </div>
+      </div>
+      <div class="source">证据：outputs/stage3_corrected/graph_overlays/；outputs/stage4/graph_sample_examples.png。</div>
+    </section>
+
+    <section class="slide">
+      <div class="page">05</div>
+      <div class="kicker">Synthetic Tasks</div>
+      <h2>我构造了两类 synthetic 任务，分别诊断强度通路和几何通路</h2>
+      <div class="body layout-2 reverse">
+        <div>
+          <table>
+            <thead><tr><th>阶段</th><th>标签机制</th><th>诊断目的</th></tr></thead>
+            <tbody>
+              <tr><td>Stage 5</td><td>normal / point_defect_like / line_defect_like</td><td>intensity feature pipeline</td></tr>
+              <tr><td>Stage 7</td><td>geometry_normal / point_distortion_like / line_distortion_like</td><td>coordinate pathway</td></tr>
+              <tr><td>规模</td><td>三类各 834，总计 2502</td><td>train / val / test = 1485 / 294 / 723</td></tr>
+            </tbody>
+          </table>
+          <div class="note">
+            <div class="note-title">关键区别</div>
+            <p>Stage 7 保持 features 和 edge_index 不变，只改 coords / rel_coords，因此能更直接测试坐标信息是否被利用。</p>
+          </div>
+          <div class="note red-note">
+            <div class="note-title">汇报边界</div>
+            <p>synthetic label 是工程诊断标签，不是物理 vacancy ground truth。</p>
+          </div>
+        </div>
+        <div class="fig-wrap">
+          <div class="fig"><img src="../stage7_geometry/geometry_examples.png" alt="geometry examples"></div>
+          <div class="caption">Stage 7 geometry-sensitive synthetic examples。</div>
+        </div>
+      </div>
+      <div class="source">证据：outputs/stage5/synthetic_dataset_summary.csv；outputs/stage7_geometry/geometry_dataset_summary.csv。</div>
+    </section>
+
+    <section class="slide">
+      <div class="page">06</div>
+      <div class="kicker">Model Diagnostics</div>
+      <h2>模型诊断从初始消融推进到 enhanced coordinate injection</h2>
+      <div class="body layout-3">
+        <div class="fig-wrap">
+          <div class="fig"><img src="../stage6/egnn_ablation_barplot.png" alt="stage6 ablation"></div>
+          <div class="caption">Stage 6 intensity synthetic EGNN ablation。</div>
+        </div>
+        <div class="fig-wrap">
+          <div class="fig"><img src="../stage8_geometry_egnn/geometry_egnn_ablation_barplot.png" alt="stage8 ablation"></div>
+          <div class="caption">Stage 8 original geometry EGNN ablation。</div>
+        </div>
+        <div>
+          <div class="fig" style="height:205px;"><img src="../stage8b/enhanced_geometry_egnn_ablation_barplot.png" alt="stage8b ablation"></div>
+          <div class="caption">Stage 8b enhanced EGNN ablation。</div>
+          <div class="note" style="margin-top:13px;">
+            <div class="note-title">诊断推进</div>
+            <ul>
+              <li>Stage 6 完成训练评估链路。</li>
+              <li>Stage 8 初始坐标注入未学习。</li>
+              <li>Stage 8b 增强坐标注入，验证坐标通路。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="source">证据：outputs/stage6/；outputs/stage8_geometry_egnn/；outputs/stage8b/。</div>
+    </section>
+
+    <section class="slide">
+      <div class="page">07</div>
+      <div class="kicker">Key Results</div>
+      <h2>核心结果：坐标通路可用，但不能外推为真实缺陷识别</h2>
+      <div class="body layout-2 reverse">
+        <div>
+          <div class="bar"><span>Geometry statistics baseline</span><div class="track"><div class="fill" style="width:89.86%"></div></div><span>0.899</span></div>
+          <div class="bar"><span>Enhanced EGNN with coords</span><div class="track"><div class="fill" style="width:100%"></div></div><span>1.000</span></div>
+          <div class="bar"><span>Enhanced EGNN without coords</span><div class="track"><div class="fill red-fill" style="width:16.67%"></div></div><span class="red">0.167</span></div>
+          <table style="margin-top:18px;">
+            <thead><tr><th>结论</th><th>解释</th></tr></thead>
+            <tbody>
+              <tr><td>geometry task 可分</td><td>statistics baseline macro F1 = 0.8986</td></tr>
+              <tr><td>坐标输入有效</td><td>with_coords 明显优于 without_coords</td></tr>
+              <tr><td class="red">不能声明真实识别</td><td>缺少真实 defect ground truth</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fig-wrap">
+          <div class="fig"><img src="../stage8b/geometry_stat_distribution.png" alt="geometry stat distribution"></div>
+          <div class="caption">Stage 8b geometry statistics distribution。</div>
+        </div>
+      </div>
+      <div class="source">证据：outputs/stage8b/geometry_stats_baseline_metrics.csv；enhanced_geometry_egnn_ablation_summary.csv。</div>
+    </section>
+
+    <section class="slide">
+      <div class="page">08</div>
+      <div class="kicker">ARA & Summary</div>
+      <h2>ARA 记录让复现结果可追踪、可审计、可继续扩展</h2>
+      <div class="body">
+        <div class="eq">data → code → output → evidence → claim → limitation</div>
+        <div class="ara-map">
+          <div class="ara-node"><strong>Evidence</strong><p>outputs/*, reports/*, figures, metrics。</p></div>
+          <div class="ara-node"><strong>Trace</strong><p>REPRODUCTION_TRACE 与 ara_export/trace。</p></div>
+          <div class="ara-node"><strong>Claims</strong><p>明确可写入汇报的结论。</p></div>
+          <div class="ara-node"><strong>Limits</strong><p class="red">禁止把 synthetic 结果当真实缺陷识别。</p></div>
+          <div class="ara-node"><strong>Next</strong><p>真实缺陷图像、专家标签、ResNet baseline、原文 EGNN 对照。</p></div>
+        </div>
+        <div class="layout-2" style="height:245px;margin-top:18px;">
+          <div class="fig"><img src="../stage8b/enhanced_geometry_egnn_training_curves.png" alt="training curves"></div>
+          <div>
+            <div class="note">
+              <div class="note-title">总结</div>
+              <p>本次复现已形成结构化工程基线：图像到图样本链路可跑通，坐标通路可被增强模型利用。</p>
+            </div>
+            <div class="note red-note">
+              <div class="note-title">下一步</div>
+              <p>科学性能结论需要真实含缺陷 TEM 图像与专家标签后再判断。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="source">证据：ara_export/MANIFEST.yaml；ara/REPRODUCTION_TRACE.md；ara/CLAIMS.md；reports/SUBMISSION_CHECKLIST.md。</div>
+    </section>
+  </main>
+
+  <div class="navhint">↑/↓ 或 PageUp/PageDown 翻页</div>
+  <script>
+    const deck = document.getElementById("deck");
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    function currentIndex() {
+      let best = 0, dist = Infinity;
+      for (let i = 0; i < slides.length; i++) {
+        const d = Math.abs(slides[i].offsetTop - deck.scrollTop);
+        if (d < dist) { best = i; dist = d; }
+      }
+      return best;
+    }
+    function go(delta) {
+      const idx = Math.max(0, Math.min(slides.length - 1, currentIndex() + delta));
+      slides[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); }
+      if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+{
+  "train": {
+    "accuracy": 0.3367003367003367,
+    "macro_precision": 0.3421978559567993,
+    "macro_recall": 0.3367003367003367,
+    "macro_f1": 0.25431669621803404,
+    "per_class_precision": {
+      "geometry_normal": 0.33444816053511706,
+      "point_distortion_like": 0.34615384615384615,
+      "line_distortion_like": 0.3459915611814346
+    },
+    "per_class_recall": {
+      "geometry_normal": 0.8080808080808081,
+      "point_distortion_like": 0.03636363636363636,
+      "line_distortion_like": 0.16565656565656567
+    },
+    "per_class_f1": {
+      "geometry_normal": 0.4730928444707273,
+      "point_distortion_like": 0.06581352833638025,
+      "line_distortion_like": 0.22404371584699456
+    },
+    "confusion_matrix": [
+      [
+        400,
+        18,
+        77
+      ],
+      [
+        399,
+        18,
+        78
+      ],
+      [
+        397,
+        16,
+        82
+      ]
+    ],
+    "loss": 1.0986140219852178,
+    "label_sources": [
+      "synthetic_geometry_collinear_node_distortion",
+      "synthetic_geometry_original",
+      "synthetic_geometry_single_node_displacement"
+    ]
+  },
+  "val": {
+    "accuracy": 0.3469387755102041,
+    "macro_precision": 0.2312776723592663,
+    "macro_recall": 0.3469387755102041,
+    "macro_f1": 0.27589529828335796,
+    "per_class_precision": {
+      "geometry_normal": 0.34705882352941175,
+      "point_distortion_like": 0.0,
+      "line_distortion_like": 0.3467741935483871
+    },
+    "per_class_recall": {
+      "geometry_normal": 0.6020408163265306,
+      "point_distortion_like": 0.0,
+      "line_distortion_like": 0.4387755102040816
+    },
+    "per_class_f1": {
+      "geometry_normal": 0.44029850746268656,
+      "point_distortion_like": 0.0,
+      "line_distortion_like": 0.3873873873873873
+    },
+    "confusion_matrix": [
+      [
+        59,
+        0,
+        39
+      ],
+      [
+        56,
+        0,
+        42
+      ],
+      [
+        55,
+        0,
+        43
+      ]
+    ],
+    "loss": 1.0986192283176242,
+    "label_sources": [
+      "synthetic_geometry_collinear_node_distortion",
+      "synthetic_geometry_original",
+      "synthetic_geometry_single_node_displacement"
+    ]
+  },
+  "test": {
+    "accuracy": 0.3333333333333333,
+    "macro_precision": 0.2222222222222222,
+    "macro_recall": 0.3333333333333333,
+    "macro_f1": 0.16922547664943732,
+    "per_class_precision": {
+      "geometry_normal": 0.3333333333333333,
+      "point_distortion_like": 0.3333333333333333,
+      "line_distortion_like": 0.0
+    },
+    "per_class_recall": {
+      "geometry_normal": 0.004149377593360996,
+      "point_distortion_like": 0.995850622406639,
+      "line_distortion_like": 0.0
+    },
+    "per_class_f1": {
+      "geometry_normal": 0.00819672131147541,
+      "point_distortion_like": 0.4994797086368366,
+      "line_distortion_like": 0.0
+    },
+    "confusion_matrix": [
+      [
+        1,
+        240,
+        0
+      ],
+      [
+        1,
+        240,
+        0
+      ],
+      [
+        1,
+        240,
+        0
+      ]
+    ],
+    "loss": 1.0986381409738732,
+    "label_sources": [
+      "synthetic_geometry_collinear_node_distortion",
+      "synthetic_geometry_original",
+      "synthetic_geometry_single_node_displacement"
+    ]
+  },
+  "label_policy": {
+    "dataset": "geometry_sensitive_synthetic",
+    "geometry_normal": "synthetic_geometry_original_not_expert_ground_truth",
+    "point_distortion_like": "synthetic_single_node_coordinate_displacement",
+    "line_distortion_like": "synthetic_collinear_node_coordinate_distortion"
+  },
+  "dataset_checks": {
+    "n_samples": 2502,
+    "n_parents": 834,
+    "label_counts": {
+      "geometry_normal": 834,
+      "point_distortion_like": 834,
+      "line_distortion_like": 834
+    },
+    "split_counts": {
+      "test": 723,
+      "train": 1485,
+      "val": 294
+    },
+    "feature_unchanged_check_pass": true,
+    "edge_index_unchanged_check_pass": true,
+    "node_edge_leakage_possible": false,
+    "missing_labels": [],
+    "min_variants_per_parent": 3
+  },
+  "model_name": "egnn_with_coords",
+  "use_coords": true,
+  "best_epoch": 14,
+  "class_weight_note": "balanced_no_class_weights",
+  "n_train": 1485,
+  "n_val": 294,
+  "n_test": 723
+}

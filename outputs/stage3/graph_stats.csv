@@ -1,0 +1,13 @@
+image_id,n_centers_raw,n_nodes,n_removed_out_of_bounds,n_edges_raw,n_edges,median_nn_distance,edge_threshold,mean_degree,status,train_candidate,notes
+14167,128,113,15,325,308,22.627417,32.809755,5.451327,pass,true,removed_out_of_bounds:15
+13231,256,256,0,749,705,16.000000,23.200000,5.507812,pass,true,
+14113,128,128,0,370,351,22.627417,32.809755,5.484375,pass,true,
+08092,72,72,0,195,33,16.000000,23.200000,0.916667,pass,true,
+13411,196,196,0,571,533,18.285714,26.514285,5.438776,pass,true,
+13987,98,98,0,274,265,25.859905,37.496862,5.408163,pass,true,
+04726,21,21,0,51,48,42.666666,61.866666,4.571429,small_graph,false,"retained for QA/process validation, not primary training"
+00748,8,8,0,15,15,90.509668,131.239019,3.750000,very_small_graph,false,"retained for QA/process validation, not primary training"
+00298,22,22,0,52,25,42.666040,61.865759,2.272727,small_graph,false,"retained for QA/process validation, not primary training"
+08281,43,43,0,115,106,26.127890,37.885441,4.930233,pass,true,
+13825,61,61,0,168,54,21.049179,30.521309,1.770492,pass,true,
+06958,14,14,0,32,29,60.339778,87.492678,4.142857,small_graph,false,"retained for QA/process validation, not primary training"

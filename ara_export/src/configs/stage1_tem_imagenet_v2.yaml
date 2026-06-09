@@ -1,0 +1,40 @@
+seed: 42
+dataset:
+  root: data/external/TEM-ImageNet-v1.3
+  image_dir: image
+  companion_dirs:
+    position: position
+    params: params
+    radius: radius
+    positionRadius: positionRadius
+selection:
+  candidate_count: 12
+  min_position_points: 6
+  min_image_size_bytes: 6000
+  max_image_size_bytes: 45000
+  max_quality_scored_images: 2400
+  max_points_for_score: 160
+  max_overlay_points: 250
+  min_hash_hamming_distance: 10
+  min_local_atom_contrast: 0.035
+  min_local_atom_snr: 0.08
+  max_noise_to_contrast: 3.8
+  accepted_extensions:
+    - .png
+    - .jpg
+    - .jpeg
+    - .tif
+    - .tiff
+    - .bmp
+outputs:
+  stage1_dir: outputs/stage1
+  manifest_csv: outputs/stage1/manifest.csv
+  selected_images_candidates_csv: outputs/stage1/selected_images_candidates_v2.csv
+  manual_review_template_csv: outputs/stage1/manual_review_template_v2.csv
+  contact_sheet_html: outputs/stage1/contact_sheet_v2.html
+  position_overlay_contact_sheet_html: outputs/stage1/position_overlay_contact_sheet_v2.html
+  quality_scores_csv: outputs/stage1/candidate_quality_scores_v2.csv
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  skills:
+    tem_image_selection: ara/SKILLS/tem-image-selection/SKILL.md

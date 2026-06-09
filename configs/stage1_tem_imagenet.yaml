@@ -1,0 +1,40 @@
+seed: 42
+dataset:
+  root: data/external/TEM-ImageNet-v1.3
+  image_dir: image
+  companion_dirs:
+    position: position
+    params: params
+    radius: radius
+    positionRadius: positionRadius
+selection:
+  candidate_count: 12
+  preview_count: 48
+  accepted_extensions:
+    - .png
+    - .jpg
+    - .jpeg
+    - .tif
+    - .tiff
+    - .bmp
+outputs:
+  stage1_dir: outputs/stage1
+  dataset_inventory_csv: outputs/stage1/dataset_inventory.csv
+  manifest_csv: outputs/stage1/manifest.csv
+  selected_images_candidates_csv: outputs/stage1/selected_images_candidates.csv
+  manual_review_template_csv: outputs/stage1/manual_review_template.csv
+  contact_sheet_html: outputs/stage1/contact_sheet.html
+  contact_sheet_png: outputs/stage1/contact_sheet.png
+  thumbnails_dir: outputs/stage1/thumbnails
+ara:
+  spec_path: ara/SPEC.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_dir: ara/EVIDENCE
+  claims_dir: ara/CLAIMS
+  skills:
+    tem_image_selection: ara/SKILLS/tem-image-selection/SKILL.md
+    atom_localization: ara/SKILLS/atom-localization/SKILL.md
+    delaunay_graph_construction: ara/SKILLS/delaunay-graph-construction/SKILL.md
+    egnn_defect_classification: ara/SKILLS/egnn-defect-classification/SKILL.md
+    ara_reproduction_report: ara/SKILLS/ara-reproduction-report/SKILL.md

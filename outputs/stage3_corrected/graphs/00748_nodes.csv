@@ -1,0 +1,9 @@
+image_id,node_id,x,y,radius,degree,source,transform_name
+00748,1,82.933558,207.537717,14.497833,3,tem_imagenet_position_corrected,swapped_yx
+00748,2,146.933558,143.537717,14.497833,5,tem_imagenet_position_corrected,swapped_yx
+00748,3,82.933558,79.537717,14.497833,5,tem_imagenet_position_corrected,swapped_yx
+00748,4,146.933558,15.537717,14.497833,3,tem_imagenet_position_corrected,swapped_yx
+00748,5,210.933558,207.537717,14.497833,3,tem_imagenet_position_corrected,swapped_yx
+00748,6,18.933558,143.537717,14.497833,4,tem_imagenet_position_corrected,swapped_yx
+00748,7,210.933558,79.537717,14.497833,4,tem_imagenet_position_corrected,swapped_yx
+00748,8,18.933558,15.537717,14.497833,3,tem_imagenet_position_corrected,swapped_yx

@@ -1,0 +1,51 @@
+artifact_name: TEM-Graph-ARA-Repro
+paper_title: Exploring Structure Diversity in Atomic Resolution Microscopy With Graph
+artifact_version: v1
+created_date: 2026-06-07
+artifact_type: agent-native engineering reproduction export
+valid_pipeline:
+  - outputs/stage1/selected_images.csv
+  - outputs/stage2c/corrected_centers
+  - outputs/stage3_corrected/graphs
+  - outputs/stage4/graph_samples
+  - outputs/stage5/synthetic labels
+  - outputs/stage6 / outputs/stage6b diagnostics
+  - outputs/stage7_geometry/geometry labels
+  - outputs/stage8b enhanced EGNN
+invalidated_outputs:
+  - outputs/stage2/position_centers
+  - outputs/stage3
+  - outputs/stage6 metrics as real-performance claims
+  - outputs/stage8_geometry_egnn as proof that coordinates are useless
+key_reports:
+  - PAPER.md
+  - evidence/reports/stage9_reproduction_report.md
+  - evidence/reports/stage9_reproduction_report_short.md
+  - evidence/reports/SUBMISSION_CHECKLIST.md
+key_evidence:
+  - evidence/metrics/graph_samples_summary.csv
+  - evidence/metrics/synthetic_dataset_summary.csv
+  - evidence/metrics/egnn_ablation_summary.csv
+  - evidence/metrics/per_image_metrics.csv
+  - evidence/metrics/geometry_dataset_summary.csv
+  - evidence/metrics/geometry_egnn_ablation_summary.csv
+  - evidence/metrics/enhanced_geometry_egnn_ablation_summary.csv
+  - evidence/metrics/geometry_stats_baseline_metrics.csv
+key_skills:
+  - skills/tem-image-selection/SKILL.md
+  - skills/atom-localization/SKILL.md
+  - skills/delaunay-graph-construction/SKILL.md
+  - skills/egnn-defect-classification/SKILL.md
+  - skills/ara-reproduction-report/SKILL.md
+claims_file: logic/claims.md
+failure_registry:
+  markdown: trace/failure_registry.md
+  csv: trace/failure_registry.csv
+limitations:
+  - no real TEM defect ground truth
+  - synthetic labels are not real vacancy / defect labels
+  - original source code and original raw data unavailable
+  - TEM ImageNet v1.3 used as substitute data
+  - full TEM ImageNet dataset not included in export
+  - no claim of original-paper real MoS2 vacancy F1 reproduction
+  - no claim of automated experimentation system

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>TEM Graph ARA PPT Preview</title>
+<style>
+body { margin: 0; font-family: "Microsoft YaHei", Arial, sans-serif; background: #eef2f7; color: #0B2E59; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 18px; }
+section { aspect-ratio: 16 / 9; background: white; border: 1px solid #d7dee8; border-radius: 8px; padding: 14px; position: relative; box-sizing: border-box; box-shadow: 0 6px 16px rgba(11,46,89,.08); }
+.num { position: absolute; right: 12px; top: 10px; color: #6B7280; font-size: 12px; font-weight: 700; }
+h2 { font-size: 18px; line-height: 1.25; margin: 18px 0 10px; font-weight: 700; }
+p { font-size: 12px; color: #12388E; font-weight: 700; }
+</style>
+</head>
+<body><div class="grid">
+            <section>
+              <div class="num">01</div>
+              <h2>从文献图表示到工程级复现：TEM Graph EGNN 与 ARA 证据链</h2>
+              <p>组会汇报</p>
+            </section>
+            
+            <section>
+              <div class="num">02</div>
+              <h2>汇报逻辑：先讲文献，再讲复现如何被 ARA 化记录</h2>
+              <p>汇报逻辑</p>
+            </section>
+            
+            <section>
+              <div class="num">03</div>
+              <h2>原子分辨显微图像的难点：看见原子不等于得到可学习结构</h2>
+              <p>文献背景</p>
+            </section>
+            
+            <section>
+              <div class="num">04</div>
+              <h2>文献科学问题：如何用图结构表达显微图像中的结构多样性</h2>
+              <p>研究问题</p>
+            </section>
+            
+            <section>
+              <div class="num">05</div>
+              <h2>文献方法总览：从原子中心到 graph sample，再到图神经网络</h2>
+              <p>方法主线</p>
+            </section>
+            
+            <section>
+              <div class="num">06</div>
+              <h2>文献数据与标签：结构类别定义决定了模型结论能否外推</h2>
+              <p>数据与任务</p>
+            </section>
+            
+            <section>
+              <div class="num">07</div>
+              <h2>文献图构建思想：邻接关系让“局部结构”成为模型输入</h2>
+              <p>图表示</p>
+            </section>
+            
+            <section>
+              <div class="num">08</div>
+              <h2>模型思想：EGNN 让坐标信息进入图学习，而不是只看节点强度</h2>
+              <p>模型思路</p>
+            </section>
+            
+            <section>
+              <div class="num">09</div>
+              <h2>文献贡献：把显微结构学习从像素任务推进到结构对象任务</h2>
+              <p>文献贡献</p>
+            </section>
+            
+            <section>
+              <div class="num">10</div>
+              <h2>文献局限与复现切入点：没有原始链路时，先复现结构化流程</h2>
+              <p>文献评价</p>
+            </section>
+            
+            <section>
+              <div class="num">11</div>
+              <h2>复现目标：跑通工程链路，并把每一步变成可审计证据</h2>
+              <p>复现范围</p>
+            </section>
+            
+            <section>
+              <div class="num">12</div>
+              <h2>数据替代与选图：先保证图像可定位、可构图，再进入模型</h2>
+              <p>Stage 1</p>
+            </section>
+            
+            <section>
+              <div class="num">13</div>
+              <h2>关键失败之一：position 坐标解释错误，必须先修正再构图</h2>
+              <p>Stage 2</p>
+            </section>
+            
+            <section>
+              <div class="num">14</div>
+              <h2>构图结果：corrected Delaunay graph 成为后续样本的有效输入</h2>
+              <p>Stage 3</p>
+            </section>
+            
+            <section>
+              <div class="num">15</div>
+              <h2>局部 graph sample：复现了文献图表示的工程核心</h2>
+              <p>Stage 4-5</p>
+            </section>
+            
+            <section>
+              <div class="num">16</div>
+              <h2>Intensity synthetic task 暴露 domain shift：高训练分数不等于真实泛化</h2>
+              <p>Stage 6-6b</p>
+            </section>
+            
+            <section>
+              <div class="num">17</div>
+              <h2>Geometry synthetic task：坐标通路可以被验证，但不能外推到真实缺陷</h2>
+              <p>Stage 7-8b</p>
+            </section>
+            
+            <section>
+              <div class="num">18</div>
+              <h2>ARA 在复现链路中的体现：不是口号，而是每一步可追踪</h2>
+              <p>ARA 贯穿</p>
+            </section>
+            
+            <section>
+              <div class="num">19</div>
+              <h2>汇报口径：能声明什么，不能声明什么</h2>
+              <p>声明边界</p>
+            </section>
+            
+            <section>
+              <div class="num">20</div>
+              <h2>总结：文献给出结构图学习路线，复现给出可审计工程基线</h2>
+              <p>总结与下一步</p>
+            </section>
+            </div></body>
+</html>

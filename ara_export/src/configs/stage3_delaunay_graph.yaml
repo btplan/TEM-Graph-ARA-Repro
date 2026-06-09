@@ -1,0 +1,18 @@
+seed: 42
+inputs:
+  selected_images_csv: outputs/stage1/selected_images.csv
+  centers_dir: outputs/stage2/position_centers
+  images_dir: data/selected_raw/images
+outputs:
+  graphs_dir: outputs/stage3/graphs
+  overlays_dir: outputs/stage3/graph_overlays
+  graph_stats_csv: outputs/stage3/graph_stats.csv
+  summary_md: outputs/stage3/stage3_summary.md
+graph:
+  edge_ratio: 1.45
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  skills:
+    delaunay_graph_construction: ara/SKILLS/delaunay-graph-construction/SKILL.md

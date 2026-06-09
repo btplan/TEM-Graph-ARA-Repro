@@ -1,0 +1,10 @@
+split,label,n_samples,n_images,image_ids
+test,line_defect_like,241,2,14113|14167
+test,normal,241,2,14113|14167
+test,point_defect_like,241,2,14113|14167
+train,line_defect_like,495,3,08281|13231|13411
+train,normal,495,3,08281|13231|13411
+train,point_defect_like,495,3,08281|13231|13411
+val,line_defect_like,98,1,13987
+val,normal,98,1,13987
+val,point_defect_like,98,1,13987

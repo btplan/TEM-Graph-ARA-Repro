@@ -1,0 +1,147 @@
+{
+  "train": {
+    "accuracy": 0.9993265993265993,
+    "macro_precision": 0.9993279569892474,
+    "macro_recall": 0.9993265993265993,
+    "macro_f1": 0.9993265986395251,
+    "per_class_precision": {
+      "normal": 0.9979838709677419,
+      "point_defect_like": 1.0,
+      "line_defect_like": 1.0
+    },
+    "per_class_recall": {
+      "normal": 1.0,
+      "point_defect_like": 0.997979797979798,
+      "line_defect_like": 1.0
+    },
+    "per_class_f1": {
+      "normal": 0.9989909182643794,
+      "point_defect_like": 0.9989888776541962,
+      "line_defect_like": 1.0
+    },
+    "confusion_matrix": [
+      [
+        495,
+        0,
+        0
+      ],
+      [
+        1,
+        494,
+        0
+      ],
+      [
+        0,
+        0,
+        495
+      ]
+    ],
+    "loss": 0.03750546593908911,
+    "label_sources": [
+      "synthetic_assumed_normal",
+      "synthetic_intensity_depression_collinear_nodes",
+      "synthetic_intensity_depression_single_node"
+    ]
+  },
+  "val": {
+    "accuracy": 0.9965986394557823,
+    "macro_precision": 0.9966329966329966,
+    "macro_recall": 0.9965986394557823,
+    "macro_f1": 0.9965985509132717,
+    "per_class_precision": {
+      "normal": 1.0,
+      "point_defect_like": 0.98989898989899,
+      "line_defect_like": 1.0
+    },
+    "per_class_recall": {
+      "normal": 1.0,
+      "point_defect_like": 1.0,
+      "line_defect_like": 0.9897959183673469
+    },
+    "per_class_f1": {
+      "normal": 1.0,
+      "point_defect_like": 0.9949238578680203,
+      "line_defect_like": 0.9948717948717948
+    },
+    "confusion_matrix": [
+      [
+        98,
+        0,
+        0
+      ],
+      [
+        0,
+        98,
+        0
+      ],
+      [
+        0,
+        1,
+        97
+      ]
+    ],
+    "loss": 0.03543339624088638,
+    "label_sources": [
+      "synthetic_assumed_normal",
+      "synthetic_intensity_depression_collinear_nodes",
+      "synthetic_intensity_depression_single_node"
+    ]
+  },
+  "test": {
+    "accuracy": 0.6625172890733056,
+    "macro_precision": 0.49485779800814544,
+    "macro_recall": 0.6625172890733056,
+    "macro_f1": 0.5516418480336006,
+    "per_class_precision": {
+      "normal": 0.0,
+      "point_defect_like": 0.4968684759916493,
+      "line_defect_like": 0.9877049180327869
+    },
+    "per_class_recall": {
+      "normal": 0.0,
+      "point_defect_like": 0.9875518672199171,
+      "line_defect_like": 1.0
+    },
+    "per_class_f1": {
+      "normal": 0.0,
+      "point_defect_like": 0.6611111111111111,
+      "line_defect_like": 0.9938144329896906
+    },
+    "confusion_matrix": [
+      [
+        0,
+        241,
+        0
+      ],
+      [
+        0,
+        238,
+        3
+      ],
+      [
+        0,
+        0,
+        241
+      ]
+    ],
+    "loss": 0.7201538283795242,
+    "label_sources": [
+      "synthetic_assumed_normal",
+      "synthetic_intensity_depression_collinear_nodes",
+      "synthetic_intensity_depression_single_node"
+    ]
+  },
+  "label_policy": {
+    "dataset": "synthetic",
+    "normal": "synthetic_assumed_normal_not_expert_ground_truth",
+    "point_defect_like": "synthetic_intensity_depression_single_node",
+    "line_defect_like": "synthetic_intensity_depression_collinear_nodes"
+  },
+  "model_name": "egnn_with_coords",
+  "use_coords": true,
+  "best_epoch": 26,
+  "class_weight_note": "balanced_no_class_weights",
+  "n_train": 1485,
+  "n_val": 294,
+  "n_test": 723
+}

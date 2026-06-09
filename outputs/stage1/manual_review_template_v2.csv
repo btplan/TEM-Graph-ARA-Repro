@@ -1,0 +1,13 @@
+candidate_rank,image_id,image_path,width,height,position_point_count,clarity_score,local_atom_contrast,local_atom_snr,reviewer_decision,include_in_stage2,reviewer_notes,manual_label_policy,use_for_localization,use_for_graph,comment
+1,14167,data\external\TEM-ImageNet-v1.3\image\14167.png,256,256,128,0.624078,0.216594,0.238853,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+2,13231,data\external\TEM-ImageNet-v1.3\image\13231.png,256,256,256,0.591269,0.222229,0.153424,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+3,14113,data\external\TEM-ImageNet-v1.3\image\14113.png,256,256,128,0.567187,0.182704,0.187742,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+4,08092,data\external\TEM-ImageNet-v1.3\image\08092.png,256,256,72,0.552359,0.196723,0.123636,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+5,13411,data\external\TEM-ImageNet-v1.3\image\13411.png,256,256,196,0.545940,0.170187,0.168341,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+6,13987,data\external\TEM-ImageNet-v1.3\image\13987.png,256,256,98,0.539486,0.195355,0.098069,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+7,04726,data\external\TEM-ImageNet-v1.3\image\04726.png,256,256,21,0.528503,0.168399,0.265825,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+8,00748,data\external\TEM-ImageNet-v1.3\image\00748.png,256,256,8,0.520372,0.220555,0.157472,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+9,00298,data\external\TEM-ImageNet-v1.3\image\00298.png,256,256,22,0.492716,0.154705,0.167425,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+10,08281,data\external\TEM-ImageNet-v1.3\image\08281.png,256,256,43,0.439837,0.145536,0.126039,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+11,13825,data\external\TEM-ImageNet-v1.3\image\13825.png,256,256,61,0.431411,0.094016,0.086873,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+12,06958,data\external\TEM-ImageNet-v1.3\image\06958.png,256,256,14,0.430892,0.076910,0.237049,accept,true,,weak labels are not ground truth,true,true,人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图

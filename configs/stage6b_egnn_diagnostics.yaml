@@ -1,0 +1,38 @@
+seed: 42
+inputs:
+  synthetic_graph_samples_pkl: outputs/stage5/synthetic_graph_samples.pkl
+  synthetic_labels_csv: outputs/stage5/synthetic_labels.csv
+  synthetic_dataset_summary_csv: outputs/stage5/synthetic_dataset_summary.csv
+  with_coords_metrics_json: outputs/stage6/egnn_with_coords/metrics.json
+  without_coords_metrics_json: outputs/stage6/egnn_without_coords/metrics.json
+  with_coords_train_log_csv: outputs/stage6/egnn_with_coords/train_log.csv
+  without_coords_train_log_csv: outputs/stage6/egnn_without_coords/train_log.csv
+  ablation_summary_csv: outputs/stage6/egnn_ablation_summary.csv
+  with_coords_best_model_pt: outputs/stage6/egnn_with_coords/best_model.pt
+  without_coords_best_model_pt: outputs/stage6/egnn_without_coords/best_model.pt
+outputs:
+  stage6b_dir: outputs/stage6b
+  with_coords_predictions_csv: outputs/stage6b/egnn_with_coords_predictions.csv
+  without_coords_predictions_csv: outputs/stage6b/egnn_without_coords_predictions.csv
+  per_image_metrics_csv: outputs/stage6b/per_image_metrics.csv
+  per_split_label_counts_csv: outputs/stage6b/per_split_label_counts.csv
+  feature_distribution_by_label_csv: outputs/stage6b/feature_distribution_by_label.csv
+  feature_distribution_by_image_csv: outputs/stage6b/feature_distribution_by_image.csv
+  normal_failure_cases_html: outputs/stage6b/normal_failure_cases.html
+  normal_failure_cases_png: outputs/stage6b/normal_failure_cases.png
+  report_md: outputs/stage6b/stage6b_diagnostic_report.md
+labels:
+  class_names:
+    - normal
+    - point_defect_like
+    - line_defect_like
+diagnostics:
+  max_failure_examples: 12
+  device: cpu
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  claims_path: ara/CLAIMS.md
+  skills:
+    egnn_defect_classification: ara/SKILLS/egnn-defect-classification/SKILL.md

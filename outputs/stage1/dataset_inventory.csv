@@ -1,0 +1,17 @@
+entry_name,entry_path,entry_type,extension_counts,file_count,sample_files,status
+circularMask,data\external\TEM-ImageNet-v1.3\circularMask,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+gaussianMask,data\external\TEM-ImageNet-v1.3\gaussianMask,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+image,data\external\TEM-ImageNet-v1.3\image,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+misc,data\external\TEM-ImageNet-v1.3\misc,directory,.cif:14364|.mat:14364|.xyz:14364,43092,00001.cif|00001.mat|00001.xyz|00002.cif|00002.mat|00002.xyz|00003.cif|00003.mat,ok
+noBackgroundnoNoise,data\external\TEM-ImageNet-v1.3\noBackgroundnoNoise,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+noNoise,data\external\TEM-ImageNet-v1.3\noNoise,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+noNoiseNoBackgroundSuperresolution,data\external\TEM-ImageNet-v1.3\noNoiseNoBackgroundSuperresolution,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+noNoiseNoBackgroundUpinterpolation2x,data\external\TEM-ImageNet-v1.3\noNoiseNoBackgroundUpinterpolation2x,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+noNoiseUpinterpolation2x,data\external\TEM-ImageNet-v1.3\noNoiseUpinterpolation2x,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+params,data\external\TEM-ImageNet-v1.3\params,directory,.txt:14364,14364,00001.txt|00002.txt|00003.txt|00004.txt|00005.txt|00006.txt|00007.txt|00008.txt,ok
+position,data\external\TEM-ImageNet-v1.3\position,directory,.txt:14364,14364,00001.txt|00002.txt|00003.txt|00004.txt|00005.txt|00006.txt|00007.txt|00008.txt,ok
+positionRadius,data\external\TEM-ImageNet-v1.3\positionRadius,directory,.txt:14364,14364,00001.txt|00002.txt|00003.txt|00004.txt|00005.txt|00006.txt|00007.txt|00008.txt,ok
+radius,data\external\TEM-ImageNet-v1.3\radius,directory,.txt:14364,14364,00001.txt|00002.txt|00003.txt|00004.txt|00005.txt|00006.txt|00007.txt|00008.txt,ok
+README.md,data\external\TEM-ImageNet-v1.3\README.md,file,.md,1,README.md,ok
+smallcircularMask,data\external\TEM-ImageNet-v1.3\smallcircularMask,directory,.png:14364,14364,00001.png|00002.png|00003.png|00004.png|00005.png|00006.png|00007.png|00008.png,ok
+smallradius,data\external\TEM-ImageNet-v1.3\smallradius,directory,.txt:14364,14364,00001.txt|00002.txt|00003.txt|00004.txt|00005.txt|00006.txt|00007.txt|00008.txt,ok

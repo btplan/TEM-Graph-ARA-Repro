@@ -1,0 +1,3 @@
+model_name,use_coords,test_accuracy,test_macro_f1,geometry_normal_f1,point_distortion_like_f1,line_distortion_like_f1,n_train,n_val,n_test,notes
+enhanced_egnn_with_coords,true,1.00000000,1.00000000,1.00000000,1.00000000,1.00000000,1485,294,723,stage8b_enhanced_geometry_synthetic_only_not_real_defect; with_coords_uses_explicit_dx_dy_distance_rel_coords
+enhanced_egnn_without_coords,false,0.33333333,0.16666667,0.50000000,0.00000000,0.00000000,1485,294,723,stage8b_enhanced_geometry_synthetic_only_not_real_defect; without_coords_uses_features_and_edge_index_only

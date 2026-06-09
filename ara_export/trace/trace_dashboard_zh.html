@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>ARA Trace 中文看板 - TEM Graph EGNN 工程复现</title>
+  <style>
+    body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif; margin: 28px; background: #fbfaf6; color: #1d1b16; }
+    h1, h2 { color: #17324d; }
+    code { background: #eee8d8; padding: 2px 4px; border-radius: 3px; }
+    table { border-collapse: collapse; width: 100%; margin: 14px 0 28px; font-size: 13px; }
+    th, td { border: 1px solid #c8c0aa; padding: 7px 9px; vertical-align: top; }
+    th { background: #efe7d0; }
+    .valid { background: #e9f6e9; }
+    .invalid { background: #fdecec; }
+    .diagnostic { background: #eaf2ff; }
+    .failure { background: #fff3df; }
+    .claim-can { color: #1b6e2b; font-weight: bold; }
+    .claim-cannot { color: #9b1c1c; font-weight: bold; }
+    .pipeline { font-size: 14px; line-height: 1.8; }
+    .note { background: #eef4fb; border-left: 4px solid #2b5f8a; padding: 10px 14px; margin: 12px 0 22px; }
+  </style>
+</head>
+<body>
+  <h1>ARA Trace 中文看板</h1>
+  <p>本页面用于本地浏览 TEM Graph EGNN 工程复现项目的 ARA trace。它只展示已有研究记录，不代表新增实验，也不包含新的模型训练。</p>
+
+  <div class="note">
+    <strong>核心边界：</strong>当前项目是工程级复现和 synthetic task 诊断，不是数值级复现，也不能声称真实 TEM 缺陷 / vacancy / vacancy line 识别性能。
+  </div>
+
+  <h2>当前有效 Pipeline</h2>
+  <p class="pipeline">
+    <code>outputs/stage1/selected_images.csv</code> →
+    <code>outputs/stage2c/corrected_centers</code> →
+    <code>outputs/stage3_corrected/graphs</code> →
+    <code>outputs/stage4/graph_samples</code> →
+    <code>outputs/stage5/synthetic labels</code> →
+    <code>outputs/stage6 / outputs/stage6b diagnostics</code> →
+    <code>outputs/stage7_geometry/geometry labels</code> →
+    <code>outputs/stage8b enhanced EGNN</code>
+  </p>
+
+  <h2>已作废 / 被替代的 Pipeline</h2>
+  <ul>
+    <li><code>outputs/stage2/position_centers</code>：使用了错误的 raw_xy 坐标解释，已被 Stage 2c 替代。</li>
+    <li><code>outputs/stage3</code>：基于错误 raw_xy centers 构图，已作废。</li>
+    <li><code>outputs/stage6</code>：仅作为 intensity synthetic task 失败证据保留，不能作为真实缺陷性能。</li>
+    <li><code>outputs/stage8_geometry_egnn</code>：仅作为原始坐标注入方式失败证据，不能解释为“坐标无用”。</li>
+  </ul>
+
+  <h2>阶段节点总览</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>阶段</th>
+        <th>标题</th>
+        <th>状态</th>
+        <th>输入</th>
+        <th>输出</th>
+        <th>相关失败</th>
+        <th>关键证据</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="valid"><td>Stage 1</td><td>TEM ImageNet 数据审计与候选图选择</td><td>完成</td><td>TEM ImageNet v1.3</td><td>selected_images.csv、contact sheets、Stage 1 summary</td><td>F001, F002</td><td><a href="../../outputs/stage1/stage1_summary.md">Stage 1 summary</a></td></tr>
+      <tr class="invalid"><td>Stage 2</td><td>raw_xy position centers</td><td>已被替代</td><td>selected_images.csv、position 文件</td><td>outputs/stage2/position_centers</td><td>F003</td><td><a href="../../outputs/stage2b/stage2b_alignment_report.md">Stage 2b report</a></td></tr>
+      <tr class="diagnostic"><td>Stage 2b</td><td>position 坐标对齐诊断</td><td>完成</td><td>raw_xy overlays</td><td>alignment scores、overlay comparison</td><td>F003, F004</td><td><a href="../../outputs/stage2b/stage2b_alignment_report.md">alignment report</a></td></tr>
+      <tr class="valid"><td>Stage 2c</td><td>swapped_yx corrected centers</td><td>完成</td><td>selected position 文件</td><td>corrected centers、corrected overlays</td><td>F004</td><td><a href="../../outputs/stage2c/stage2c_summary.md">Stage 2c summary</a></td></tr>
+      <tr class="valid"><td>Stage 3 corrected</td><td>Delaunay 平面构图</td><td>完成</td><td>corrected centers</td><td>corrected graphs、graph stats</td><td>F005</td><td><a href="../../outputs/stage3_corrected/stage3_corrected_summary.md">Stage 3 summary</a></td></tr>
+      <tr class="failure"><td>Stage 3c</td><td>人工 graph topology QA</td><td>完成</td><td>corrected graph overlays</td><td>manual_graph_qa.csv</td><td>F006, F007</td><td><a href="../../outputs/stage3_corrected/manual_graph_qa.csv">manual QA</a></td></tr>
+      <tr class="valid"><td>Stage 4</td><td>graph sample 提取</td><td>完成</td><td>corrected graphs</td><td>958 个 graph samples；834 个 main samples</td><td></td><td><a href="../evidence/metrics/graph_samples_summary.csv">graph summary</a></td></tr>
+      <tr class="valid"><td>Stage 5</td><td>intensity synthetic labels</td><td>完成</td><td>Stage 4 graph samples</td><td>2502 个均衡 synthetic samples</td><td></td><td><a href="../evidence/metrics/synthetic_dataset_summary.csv">synthetic summary</a></td></tr>
+      <tr class="failure"><td>Stage 6</td><td>EGNN intensity task</td><td>完成 / 失败证据</td><td>Stage 5 synthetic labels</td><td>EGNN metrics；normal_f1=0</td><td>F008</td><td><a href="../../outputs/stage6b/stage6b_diagnostic_report.md">Stage 6b diagnostic</a></td></tr>
+      <tr class="diagnostic"><td>Stage 6b</td><td>domain shift 诊断</td><td>完成</td><td>Stage 5/6 outputs</td><td>per-image metrics、failure cases</td><td>F008</td><td><a href="../evidence/metrics/per_image_metrics.csv">per-image metrics</a></td></tr>
+      <tr class="valid"><td>Stage 7</td><td>geometry synthetic labels</td><td>完成</td><td>Stage 4 graph samples</td><td>2502 个 geometry synthetic samples</td><td></td><td><a href="../evidence/metrics/geometry_dataset_summary.csv">geometry summary</a></td></tr>
+      <tr class="failure"><td>Stage 8</td><td>原始 geometry EGNN</td><td>完成 / negative result</td><td>Stage 7 geometry labels</td><td>接近随机的 metrics</td><td>F009</td><td><a href="../evidence/metrics/geometry_egnn_ablation_summary.csv">Stage 8 metrics</a></td></tr>
+      <tr class="valid"><td>Stage 8b</td><td>enhanced coordinate diagnostic</td><td>完成</td><td>Stage 7/8 outputs</td><td>statistics baseline、enhanced EGNN</td><td>F009, F010</td><td><a href="../../outputs/stage8b/stage8b_final_diagnostic_report.md">Stage 8b report</a></td></tr>
+      <tr class="valid"><td>Stage 9</td><td>报告与 ARA trace 整理</td><td>完成</td><td>所有 ARA evidence</td><td>reports、failure registry、export package</td><td>F001-F010</td><td><a href="../PAPER.md">PAPER.md</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>失败 / Negative Result 摘要</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>阶段</th><th>现象</th><th>根因</th><th>修正 / 决策</th><th>状态</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>F001</td><td>Stage 1</td><td>sandbox 命令执行不稳定</td><td>Windows managed sandbox 偶发启动失败</td><td>重跑已批准命令并如实记录</td><td>mitigated</td></tr>
+      <tr><td>F002</td><td>Stage 1</td><td>v1 候选图模糊或噪声化</td><td>初筛没有充分过滤原子柱可辨性</td><td>v2 重筛并人工接受 12 张图</td><td>fixed</td></tr>
+      <tr><td>F003</td><td>Stage 2</td><td>position overlay 不对齐原子柱</td><td>raw_xy 坐标解释错误</td><td>执行 Stage 2b alignment diagnostic</td><td>superseded</td></tr>
+      <tr><td>F004</td><td>Stage 2b</td><td>第二种 overlay 最准</td><td>position 文件更像 row,column / y,x</td><td>Stage 2c 采用 swapped_yx</td><td>fixed</td></tr>
+      <tr><td>F005</td><td>Stage 3</td><td>旧 Delaunay graph 作废</td><td>基于 raw_xy centers 构图</td><td>使用 Stage 2c centers 重跑 corrected graph</td><td>invalidated</td></tr>
+      <tr><td>F006</td><td>Stage 3c</td><td>13825 graph chain-like</td><td>row-only graph topology</td><td>设为 train_candidate=false，保留 QA-only</td><td>mitigated</td></tr>
+      <tr><td>F007</td><td>Stage 3c</td><td>08092 graph sparse / pairwise</td><td>无清晰 2D neighbor graph</td><td>设为 train_candidate=false，保留 QA-only</td><td>mitigated</td></tr>
+      <tr><td>F008</td><td>Stage 6</td><td>test normal_f1=0</td><td>intensity/domain shift</td><td>作为失败证据保留，构建 geometry task</td><td>diagnosed</td></tr>
+      <tr><td>F009</td><td>Stage 8</td><td>原始 geometry EGNN 接近随机</td><td>坐标注入太弱</td><td>执行 Stage 8b enhanced diagnostic</td><td>diagnosed</td></tr>
+      <tr><td>F010</td><td>Stage 8b</td><td>需要增强坐标输入</td><td>Stage 8 只使用 squared_distance</td><td>显式使用 dx/dy/distance/rel_coords</td><td>fixed_for_synthetic_task</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Claims 边界</h2>
+  <p class="claim-can">可以声称：</p>
+  <ul>
+    <li>已经跑通 TEM ImageNet 图像到 atom centers、corrected graph、graph samples、synthetic labels 和 EGNN diagnostics 的工程链条。</li>
+    <li>已经发现并修正 position 坐标解释问题。</li>
+    <li>geometry synthetic task 是可分的，enhanced EGNN 能在该 synthetic task 中利用坐标信息。</li>
+    <li>已经生成 ARA trace、evidence、claims、skills 和 failure registry。</li>
+  </ul>
+  <p class="claim-cannot">不能声称：</p>
+  <ul>
+    <li>不能声称真实 TEM 缺陷识别。</li>
+    <li>不能声称 synthetic labels 是真实 vacancy / defect 标签。</li>
+    <li>不能声称复现原文真实 MoS2 vacancy F1。</li>
+    <li>不能声称 Stage 8 随机结果证明坐标无用。</li>
+  </ul>
+
+  <h2>关键 Evidence 链接</h2>
+  <ul>
+    <li><a href="../PAPER.md">PAPER.md</a></li>
+    <li><a href="../logic/claims.md">logic/claims.md</a></li>
+    <li><a href="reproduction_trace.md">trace/reproduction_trace.md</a></li>
+    <li><a href="failure_registry.md">trace/failure_registry.md</a></li>
+    <li><a href="../evidence/reports/SUBMISSION_CHECKLIST.md">SUBMISSION_CHECKLIST.md</a></li>
+    <li><a href="../evidence/missing_evidence.md">missing_evidence.md</a></li>
+    <li><a href="failure_timeline.html">failure_timeline.html</a></li>
+  </ul>
+</body>
+</html>

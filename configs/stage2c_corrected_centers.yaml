@@ -1,0 +1,20 @@
+seed: 42
+inputs:
+  selected_images_csv: outputs/stage1/selected_images.csv
+  images_dir: data/selected_raw/images
+  position_dir: data/selected_raw/position
+  radius_dir: data/selected_raw/radius
+  positionRadius_dir: data/selected_raw/positionRadius
+outputs:
+  corrected_centers_dir: outputs/stage2c/corrected_centers
+  corrected_overlays_dir: outputs/stage2c/corrected_overlays
+  corrected_summary_csv: outputs/stage2c/corrected_centers_summary.csv
+  summary_md: outputs/stage2c/stage2c_summary.md
+transform:
+  name: swapped_yx
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  skills:
+    atom_localization: ara/SKILLS/atom-localization/SKILL.md

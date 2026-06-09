@@ -1,0 +1,159 @@
+version: 1
+project: TEM-Graph-ARA-Repro
+status: stage9_reproduction_report_complete
+nodes:
+  - id: stage1_tem_image_selection
+    title: TEM ImageNet inventory and candidate selection
+    status: completed
+    outputs:
+      - outputs/stage1/dataset_inventory.csv
+      - outputs/stage1/manifest.csv
+      - outputs/stage1/selected_images_candidates.csv
+      - outputs/stage1/manual_review_template.csv
+      - outputs/stage1/contact_sheet.html
+      - outputs/stage1/selected_images.csv
+      - outputs/stage1/final_selected_contact_sheet.html
+      - outputs/stage1/stage1_summary.md
+  - id: stage2_atom_localization
+    title: Position-file atom centers and overlay QA
+    status: superseded_by_stage2c_raw_xy_incorrect
+    outputs:
+      - outputs/stage2/position_centers_summary.csv
+      - outputs/stage2/stage2_position_qa.md
+      - outputs/stage2/position_centers
+      - outputs/stage2/position_overlays
+  - id: stage2b_position_alignment_diagnostic
+    title: Position alignment diagnostic
+    status: completed
+    outputs:
+      - outputs/stage2b/alignment_scores.csv
+      - outputs/stage2b/position_file_preview.csv
+      - outputs/stage2b/stage2b_alignment_report.md
+      - outputs/stage2b/alignment_overlays
+  - id: stage2c_corrected_centers
+    title: Corrected swapped_yx position centers
+    status: completed
+    outputs:
+      - outputs/stage2c/corrected_centers
+      - outputs/stage2c/corrected_overlays
+      - outputs/stage2c/corrected_centers_summary.csv
+      - outputs/stage2c/stage2c_summary.md
+  - id: stage3_delaunay_graph_construction
+    title: Corrected Delaunay graph construction
+    status: completed
+    outputs:
+      - outputs/stage3_corrected/graph_stats.csv
+      - outputs/stage3_corrected/stage3_corrected_summary.md
+      - outputs/stage3_corrected/graphs
+      - outputs/stage3_corrected/graph_overlays
+    invalidates:
+      - outputs/stage3/graph_stats.csv
+      - outputs/stage3/stage3_summary.md
+      - outputs/stage3/graphs
+      - outputs/stage3/graph_overlays
+  - id: stage3c_manual_graph_qa
+    title: Manual graph topology QA
+    status: completed
+    outputs:
+      - outputs/stage3_corrected/manual_graph_qa.csv
+      - outputs/stage3_corrected/graph_stats.csv
+      - outputs/stage3_corrected/stage3_corrected_summary.md
+  - id: stage4_feature_and_weak_label_generation
+    title: Graph sample extraction with 9D features
+    status: completed
+    outputs:
+      - outputs/stage4/graph_samples/graph_samples.pkl
+      - outputs/stage4/graph_samples/graph_samples_meta.csv
+      - outputs/stage4/graph_samples_summary.csv
+      - outputs/stage4/graph_sample_examples.html
+      - outputs/stage4/stage4_summary.md
+  - id: stage5_synthetic_label_generation
+    title: Synthetic graph classification labels
+    status: completed
+    outputs:
+      - outputs/stage5/synthetic_graph_samples.pkl
+      - outputs/stage5/synthetic_labels.csv
+      - outputs/stage5/synthetic_dataset_summary.csv
+      - outputs/stage5/synthetic_examples.html
+      - outputs/stage5/stage5_summary.md
+  - id: stage6_egnn_defect_classification
+    title: EGNN synthetic classification ablation
+    status: completed
+    outputs:
+      - outputs/stage6/egnn_with_coords/best_model.pt
+      - outputs/stage6/egnn_with_coords/metrics.json
+      - outputs/stage6/egnn_without_coords/best_model.pt
+      - outputs/stage6/egnn_without_coords/metrics.json
+      - outputs/stage6/egnn_ablation_summary.csv
+      - outputs/stage6/stage6_summary.md
+  - id: stage6b_egnn_diagnostics
+    title: EGNN result diagnostics and synthetic dataset error analysis
+    status: completed
+    outputs:
+      - outputs/stage6b/egnn_with_coords_predictions.csv
+      - outputs/stage6b/egnn_without_coords_predictions.csv
+      - outputs/stage6b/per_image_metrics.csv
+      - outputs/stage6b/stage6b_diagnostic_report.md
+  - id: stage7_geometry_sensitive_dataset
+    title: Geometry-sensitive synthetic coordinate task
+    status: completed
+    outputs:
+      - outputs/stage7_geometry/geometry_graph_samples.pkl
+      - outputs/stage7_geometry/geometry_labels.csv
+      - outputs/stage7_geometry/geometry_dataset_summary.csv
+      - outputs/stage7_geometry/stage7_geometry_summary.md
+  - id: stage8_geometry_egnn_training
+    title: Geometry-sensitive EGNN coordinate ablation
+    status: completed
+    outputs:
+      - outputs/stage8_geometry_egnn/egnn_with_coords/best_model.pt
+      - outputs/stage8_geometry_egnn/egnn_with_coords/metrics.json
+      - outputs/stage8_geometry_egnn/egnn_without_coords/best_model.pt
+      - outputs/stage8_geometry_egnn/egnn_without_coords/metrics.json
+      - outputs/stage8_geometry_egnn/geometry_egnn_ablation_summary.csv
+      - outputs/stage8_geometry_egnn/stage8_geometry_egnn_summary.md
+  - id: stage8b_geometry_diagnostics
+    title: Geometry task separability and enhanced EGNN diagnostic
+    status: completed
+    outputs:
+      - outputs/stage8b/geometry_stat_features.csv
+      - outputs/stage8b/geometry_stats_baseline_metrics.csv
+      - outputs/stage8b/enhanced_geometry_egnn_ablation_summary.csv
+      - outputs/stage8b/stage8b_final_diagnostic_report.md
+  - id: stage7_ara_reproduction_report
+    title: Stage 9 reproduction report, trace, claims, and failure registry
+    status: completed
+    outputs:
+      - reports/stage9_reproduction_report.md
+      - reports/stage9_reproduction_report_short.md
+      - reports/REPORT_INDEX.md
+      - ara/REPRODUCTION_TRACE.md
+      - ara/FAILURE_REGISTRY.md
+      - ara/failure_registry.csv
+edges:
+  - from: stage1_tem_image_selection
+    to: stage2_atom_localization
+  - from: stage3_delaunay_graph_construction
+    to: stage3c_manual_graph_qa
+  - from: stage3c_manual_graph_qa
+    to: stage4_feature_and_weak_label_generation
+  - from: stage4_feature_and_weak_label_generation
+    to: stage5_synthetic_label_generation
+  - from: stage5_synthetic_label_generation
+    to: stage6_egnn_defect_classification
+  - from: stage6_egnn_defect_classification
+    to: stage6b_egnn_diagnostics
+  - from: stage6b_egnn_diagnostics
+    to: stage7_geometry_sensitive_dataset
+  - from: stage7_geometry_sensitive_dataset
+    to: stage8_geometry_egnn_training
+  - from: stage8_geometry_egnn_training
+    to: stage8b_geometry_diagnostics
+  - from: stage8b_geometry_diagnostics
+    to: stage7_ara_reproduction_report
+  - from: stage2_atom_localization
+    to: stage2b_position_alignment_diagnostic
+  - from: stage2b_position_alignment_diagnostic
+    to: stage2c_corrected_centers
+  - from: stage2c_corrected_centers
+    to: stage3_delaunay_graph_construction

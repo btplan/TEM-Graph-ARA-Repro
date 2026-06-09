@@ -1,0 +1,3 @@
+model_name,use_coords,test_accuracy,test_macro_f1,normal_f1,point_defect_like_f1,line_defect_like_f1,n_train,n_val,n_test,notes
+egnn_with_coords,true,0.66251729,0.55164185,0.00000000,0.66111111,0.99381443,1485,294,723,synthetic_labels_only_not_real_defect_ground_truth
+egnn_without_coords,false,0.63347165,0.52448538,0.00000000,0.62088698,0.95256917,1485,294,723,synthetic_labels_only_not_real_defect_ground_truth

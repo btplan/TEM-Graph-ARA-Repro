@@ -1,0 +1,27 @@
+seed: 42
+inputs:
+  graph_samples_pkl: outputs/stage4/graph_samples/graph_samples.pkl
+  graph_samples_meta_csv: outputs/stage4/graph_samples/graph_samples_meta.csv
+  graph_stats_csv: outputs/stage3_corrected/graph_stats.csv
+outputs:
+  geometry_graph_samples_pkl: outputs/stage7_geometry/geometry_graph_samples.pkl
+  geometry_labels_csv: outputs/stage7_geometry/geometry_labels.csv
+  geometry_dataset_summary_csv: outputs/stage7_geometry/geometry_dataset_summary.csv
+  geometry_examples_html: outputs/stage7_geometry/geometry_examples.html
+  geometry_examples_png: outputs/stage7_geometry/geometry_examples.png
+  summary_md: outputs/stage7_geometry/stage7_geometry_summary.md
+geometry:
+  distortion_scale: 0.35
+  line_shift_scale: 0.25
+  line_min_nodes: 3
+  line_angle_tolerance_degrees: 12.0
+  examples_count: 12
+  feature_check_examples: 200
+  example_scale: 26
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  claims_path: ara/CLAIMS.md
+  skills:
+    egnn_defect_classification: ara/SKILLS/egnn-defect-classification/SKILL.md

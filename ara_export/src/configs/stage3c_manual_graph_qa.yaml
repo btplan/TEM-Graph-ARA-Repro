@@ -1,0 +1,25 @@
+seed: 42
+inputs:
+  graph_stats_csv: outputs/stage3_corrected/graph_stats.csv
+outputs:
+  manual_graph_qa_csv: outputs/stage3_corrected/manual_graph_qa.csv
+  summary_md: outputs/stage3_corrected/stage3_corrected_summary.md
+decisions:
+  "08092":
+    position_alignment_ok: true
+    graph_topology_ok: false
+    train_candidate_after: false
+    manual_decision: keep_for_QA_not_main_training
+    notes: "position_alignment_ok_but_graph_is_pairwise_or_sparse; no_clear_2d_neighbor_graph; keep_for_QA_or_failure_case; not_for_main_training"
+  "13825":
+    position_alignment_ok: true
+    graph_topology_ok: false
+    train_candidate_after: false
+    manual_decision: keep_for_QA_not_main_training
+    notes: "position_alignment_ok_but_graph_is_chain_like; row_only_edges; keep_for_QA_or_failure_case; not_for_main_training"
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  skills:
+    delaunay_graph_construction: ara/SKILLS/delaunay-graph-construction/SKILL.md

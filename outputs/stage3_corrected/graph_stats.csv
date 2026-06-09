@@ -1,0 +1,13 @@
+image_id,n_centers_raw,n_nodes,n_removed_out_of_bounds,n_edges_raw,n_edges,median_nn_distance,edge_threshold,mean_degree,status,train_candidate,notes
+14167,128,113,15,323,308,22.627417,32.809755,5.451327,pass,true,input_stage2c_corrected_centers;removed_out_of_bounds:15
+13231,256,256,0,752,705,16.000000,23.200000,5.507812,pass,true,input_stage2c_corrected_centers
+14113,128,128,0,367,351,22.627417,32.809755,5.484375,pass,true,input_stage2c_corrected_centers
+08092,72,72,0,198,33,16.000000,23.200000,0.916667,pass,false,input_stage2c_corrected_centers;position_alignment_ok_but_graph_is_pairwise_or_sparse;no_clear_2d_neighbor_graph;keep_for_QA_or_failure_case;not_for_main_training
+13411,196,196,0,571,533,18.285714,26.514285,5.438776,pass,true,input_stage2c_corrected_centers
+13987,98,98,0,280,265,25.859905,37.496862,5.408163,pass,true,input_stage2c_corrected_centers
+04726,21,21,0,49,48,42.666666,61.866666,4.571429,small_graph,false,input_stage2c_corrected_centers;retained_for_QA_not_primary_training
+00748,8,8,0,15,15,90.509668,131.239019,3.750000,very_small_graph,false,input_stage2c_corrected_centers;retained_for_QA_not_primary_training
+00298,22,22,0,52,25,42.666040,61.865759,2.272727,small_graph,false,input_stage2c_corrected_centers;retained_for_QA_not_primary_training
+08281,43,43,0,113,106,26.127890,37.885441,4.930233,pass,true,input_stage2c_corrected_centers
+13825,61,61,0,167,54,21.049179,30.521309,1.770492,pass,false,input_stage2c_corrected_centers;position_alignment_ok_but_graph_is_chain_like;row_only_edges;keep_for_QA_or_failure_case;not_for_main_training
+06958,14,14,0,32,29,60.339778,87.492678,4.142857,small_graph,false,input_stage2c_corrected_centers;retained_for_QA_not_primary_training

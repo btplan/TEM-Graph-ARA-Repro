@@ -1,0 +1,31 @@
+seed: 42
+inputs:
+  graph_samples_pkl: outputs/stage4/graph_samples/graph_samples.pkl
+  graph_samples_meta_csv: outputs/stage4/graph_samples/graph_samples_meta.csv
+  graph_samples_summary_csv: outputs/stage4/graph_samples_summary.csv
+  images_dir: data/selected_raw/images
+outputs:
+  synthetic_graph_samples_pkl: outputs/stage5/synthetic_graph_samples.pkl
+  synthetic_labels_csv: outputs/stage5/synthetic_labels.csv
+  synthetic_dataset_summary_csv: outputs/stage5/synthetic_dataset_summary.csv
+  synthetic_examples_html: outputs/stage5/synthetic_examples.html
+  synthetic_examples_png: outputs/stage5/synthetic_examples.png
+  summary_md: outputs/stage5/stage5_summary.md
+synthetic:
+  use_main_train_candidate_only: true
+  defect_intensity_scale: 0.25
+  line_defect_intensity_scale: 0.25
+  feature_noise_std: 0.0
+  line_min_nodes: 3
+  line_angle_tolerance_degrees: 12.0
+  examples_count: 12
+  qa_summary_examples: 3
+  example_crop_radius: 28
+  example_scale: 4
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  claims_path: ara/CLAIMS.md
+  skills:
+    egnn_defect_classification: ara/SKILLS/egnn-defect-classification/SKILL.md

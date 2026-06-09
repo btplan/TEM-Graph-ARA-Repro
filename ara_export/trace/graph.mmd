@@ -1,0 +1,57 @@
+flowchart TD
+  %% ARA Trace Visualization: valid pipeline, superseded nodes, failures, and corrected path.
+
+  S1["Stage 1<br/>TEM ImageNet selection<br/>valid"]
+  S2["Stage 2<br/>raw_xy position centers<br/>superseded"]
+  S2B["Stage 2b<br/>alignment diagnostic<br/>failure detected"]
+  S2C["Stage 2c<br/>swapped_yx corrected centers<br/>corrected"]
+  S3OLD["Old outputs/stage3<br/>raw_xy graph<br/>invalidated"]
+  S3["Stage 3 corrected<br/>Delaunay graph<br/>valid"]
+  S3C["Stage 3c<br/>manual graph QA<br/>valid + failure cases"]
+  S4["Stage 4<br/>graph samples + 9D features<br/>valid"]
+  S5["Stage 5<br/>intensity synthetic labels<br/>valid synthetic task"]
+  S6["Stage 6<br/>EGNN intensity task<br/>negative result"]
+  S6B["Stage 6b<br/>domain shift diagnostic<br/>valid diagnostic"]
+  S7["Stage 7<br/>geometry synthetic labels<br/>valid synthetic task"]
+  S8["Stage 8<br/>original geometry EGNN<br/>negative result"]
+  S8B["Stage 8b<br/>stats baseline + enhanced EGNN<br/>valid coordinate diagnostic"]
+  S9["Stage 9<br/>report + ARA trace<br/>valid"]
+
+  F001(("F001<br/>sandbox"))
+  F002(("F002<br/>v1 blurry candidates"))
+  F003(("F003<br/>raw_xy misalignment"))
+  F004(("F004<br/>swapped_yx found"))
+  F005(("F005<br/>old graph invalid"))
+  F006(("F006<br/>13825 chain-like"))
+  F007(("F007<br/>08092 sparse"))
+  F008(("F008<br/>Stage 6 domain shift"))
+  F009(("F009<br/>Stage 8 non-learning"))
+  F010(("F010<br/>enhanced coords needed"))
+
+  S1 --> S2 --> S2B --> S2C --> S3 --> S3C --> S4 --> S5 --> S6 --> S6B --> S7 --> S8 --> S8B --> S9
+  S2 -. superseded by .-> S2C
+  S2C -. invalidates .-> S3OLD
+  S3OLD -. invalidated output .-> S3
+
+  F001 -.-> S1
+  F002 -.-> S1
+  F003 -.-> S2
+  F004 -.-> S2B
+  F005 -.-> S3OLD
+  F006 -.-> S3C
+  F007 -.-> S3C
+  F008 -.-> S6
+  F009 -.-> S8
+  F010 -.-> S8B
+
+  classDef valid fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111;
+  classDef corrected fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#111;
+  classDef invalid fill:#ffebee,stroke:#b71c1c,stroke-width:2px,color:#111;
+  classDef failure fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111;
+  classDef report fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#111;
+
+  class S1,S3,S3C,S4,S5,S6B,S7,S8B valid;
+  class S2C corrected;
+  class S2,S3OLD,S6,S8 invalid;
+  class F001,F002,F003,F004,F005,F006,F007,F008,F009,F010 failure;
+  class S9 report;

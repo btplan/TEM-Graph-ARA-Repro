@@ -1,0 +1,25 @@
+seed: 42
+manual_acceptance:
+  reviewer_decision: accept
+  include_in_stage2: true
+  use_for_localization: true
+  use_for_graph: true
+  split: stage2_all
+  comment: 人工查看后认为原子点和点阵结构可用于首轮原子定位与Delaunay构图
+inputs:
+  selected_images_candidates_csv: outputs/stage1/selected_images_candidates_v2.csv
+  manual_review_template_csv: outputs/stage1/manual_review_template_v2.csv
+outputs:
+  selected_images_csv: outputs/stage1/selected_images.csv
+  final_selected_contact_sheet_html: outputs/stage1/final_selected_contact_sheet.html
+  stage1_summary_md: outputs/stage1/stage1_summary.md
+selected_raw:
+  images_dir: data/selected_raw/images
+  position_dir: data/selected_raw/position
+  radius_dir: data/selected_raw/radius
+  positionRadius_dir: data/selected_raw/positionRadius
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  skills:
+    tem_image_selection: ara/SKILLS/tem-image-selection/SKILL.md

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Failure Timeline - TEM Graph EGNN ARA Trace</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; margin: 28px; background: #fffaf3; color: #221a12; }
+    h1 { color: #5b2b00; }
+    .failure { border-left: 5px solid #d46a00; background: #fff3df; margin: 16px 0; padding: 12px 16px; }
+    .failure h2 { margin: 0 0 8px; color: #7a3100; }
+    dl { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; }
+    dt { font-weight: bold; }
+    dd { margin: 0; }
+    code { background: #f3e0c2; padding: 2px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Failure Timeline</h1>
+  <p>This page lists failure and negative-result entries from <code>ara/failure_registry.csv</code>. These records are part of the research trace and should be reviewed before making claims.</p>
+
+  <div class="failure"><h2>F001 - Stage 1</h2><dl><dt>Symptom</dt><dd>sandbox command execution instability</dd><dt>Root cause</dt><dd>managed Windows sandbox occasionally failed to spawn commands</dd><dt>Fix / decision</dt><dd>rerun approved commands and record honestly</dd><dt>Affected outputs</dt><dd>stage command execution</dd><dt>Evidence files</dt><dd><code>ara/EXPLORATION_LOG.md</code></dd><dt>Status</dt><dd>mitigated</dd></dl></div>
+  <div class="failure"><h2>F002 - Stage 1</h2><dl><dt>Symptom</dt><dd>v1 candidate images were blurry or noisy</dd><dt>Root cause</dt><dd>initial candidate ranking did not sufficiently filter atom-column visibility</dd><dt>Fix / decision</dt><dd>re-screened v2 and manually accepted 12 candidates</dd><dt>Affected outputs</dt><dd><code>outputs/stage1/selected_images_candidates.csv</code></dd><dt>Evidence files</dt><dd><code>outputs/stage1/contact_sheet_v2.html</code>, <code>outputs/stage1/selected_images_candidates_v2.csv</code></dd><dt>Status</dt><dd>fixed</dd></dl></div>
+  <div class="failure"><h2>F003 - Stage 2</h2><dl><dt>Symptom</dt><dd>position overlays did not align atom columns</dd><dt>Root cause</dt><dd>position file interpreted as raw_xy</dd><dt>Fix / decision</dt><dd>run Stage 2b alignment diagnostic</dd><dt>Affected outputs</dt><dd><code>outputs/stage2/position_centers</code></dd><dt>Evidence files</dt><dd><code>outputs/stage2/position_overlays</code>, <code>outputs/stage2b/stage2b_alignment_report.md</code></dd><dt>Status</dt><dd>superseded</dd></dl></div>
+  <div class="failure"><h2>F004 - Stage 2b</h2><dl><dt>Symptom</dt><dd>second overlay transform was best</dd><dt>Root cause</dt><dd>position file behaves like row,column or y,x</dd><dt>Fix / decision</dt><dd>adopt swapped_yx without minus1 for Stage 2c</dd><dt>Affected outputs</dt><dd><code>outputs/stage2/position_centers</code></dd><dt>Evidence files</dt><dd><code>outputs/stage2b/alignment_overlays</code>, <code>outputs/stage2c/stage2c_summary.md</code></dd><dt>Status</dt><dd>fixed</dd></dl></div>
+  <div class="failure"><h2>F005 - Stage 3</h2><dl><dt>Symptom</dt><dd>old Delaunay graph invalid</dd><dt>Root cause</dt><dd>built from raw_xy centers</dd><dt>Fix / decision</dt><dd>rebuild Stage 3 corrected from stage2c centers</dd><dt>Affected outputs</dt><dd><code>outputs/stage3</code></dd><dt>Evidence files</dt><dd><code>outputs/stage3_corrected/stage3_corrected_summary.md</code></dd><dt>Status</dt><dd>invalidated</dd></dl></div>
+  <div class="failure"><h2>F006 - Stage 3c</h2><dl><dt>Symptom</dt><dd>13825 graph chain-like</dd><dt>Root cause</dt><dd>row-only graph topology despite position alignment</dd><dt>Fix / decision</dt><dd>set train_candidate=false and keep QA-only</dd><dt>Affected outputs</dt><dd><code>outputs/stage3_corrected/graphs/13825_edges.csv</code></dd><dt>Evidence files</dt><dd><code>outputs/stage3_corrected/manual_graph_qa.csv</code>, <code>outputs/stage3_corrected/graph_stats.csv</code></dd><dt>Status</dt><dd>mitigated</dd></dl></div>
+  <div class="failure"><h2>F007 - Stage 3c</h2><dl><dt>Symptom</dt><dd>08092 graph pairwise or sparse</dd><dt>Root cause</dt><dd>no clear 2D neighbor graph after Delaunay filtering</dd><dt>Fix / decision</dt><dd>set train_candidate=false and keep QA-only</dd><dt>Affected outputs</dt><dd><code>outputs/stage3_corrected/graphs/08092_edges.csv</code></dd><dt>Evidence files</dt><dd><code>outputs/stage3_corrected/manual_graph_qa.csv</code>, <code>outputs/stage3_corrected/graph_stats.csv</code></dd><dt>Status</dt><dd>mitigated</dd></dl></div>
+  <div class="failure"><h2>F008 - Stage 6</h2><dl><dt>Symptom</dt><dd>test normal_f1 equals 0</dd><dt>Root cause</dt><dd>intensity/domain shift across image split and labels dominated by feature depression</dd><dt>Fix / decision</dt><dd>retain as failure evidence and create geometry-sensitive task</dd><dt>Affected outputs</dt><dd><code>outputs/stage6 metrics</code></dd><dt>Evidence files</dt><dd><code>outputs/stage6b/stage6b_diagnostic_report.md</code>, <code>outputs/stage6/egnn_ablation_summary.csv</code></dd><dt>Status</dt><dd>diagnosed</dd></dl></div>
+  <div class="failure"><h2>F009 - Stage 8</h2><dl><dt>Symptom</dt><dd>original geometry EGNN near random</dd><dt>Root cause</dt><dd>coordinate injection too weak or model failed to learn geometry task</dd><dt>Fix / decision</dt><dd>run Stage 8b statistics and enhanced EGNN diagnostics</dd><dt>Affected outputs</dt><dd><code>outputs/stage8_geometry_egnn metrics</code></dd><dt>Evidence files</dt><dd><code>outputs/stage8_geometry_egnn/geometry_egnn_ablation_summary.csv</code></dd><dt>Status</dt><dd>diagnosed</dd></dl></div>
+  <div class="failure"><h2>F010 - Stage 8b</h2><dl><dt>Symptom</dt><dd>coordinate input needed enhancement</dd><dt>Root cause</dt><dd>Stage 8 used only squared_distance in edge message</dd><dt>Fix / decision</dt><dd>enhanced EGNN uses dx, dy, distance, squared_distance, and rel_coords</dd><dt>Affected outputs</dt><dd>Stage 8 original model design</dd><dt>Evidence files</dt><dd><code>outputs/stage8b/stage8b_final_diagnostic_report.md</code>, <code>outputs/stage8b/enhanced_geometry_egnn_ablation_summary.csv</code></dd><dt>Status</dt><dd>fixed_for_synthetic_task</dd></dl></div>
+</body>
+</html>

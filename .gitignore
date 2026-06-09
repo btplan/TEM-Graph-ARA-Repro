@@ -1,0 +1,46 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Claude Code
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Project-specific: TEM ImageNet v1.3 full dataset (3.4GB — too large for GitHub)
+# To rerun Stage 1, download TEM ImageNet v1.3 separately:
+#   https://github.com/.../TEM-ImageNet-v1.3
+# Place it at: data/external/TEM-ImageNet-v1.3/
+data/external/TEM-ImageNet-v1.3/
+
+# Archive exports
+ara_export_v1.zip
+
+# Environment
+.env
+.env.local

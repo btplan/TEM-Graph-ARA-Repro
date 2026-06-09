@@ -1,0 +1,13 @@
+candidate_rank,image_id,image_path,width,height,diversity_size_bin,diversity_area_bin,reviewer_decision,include_in_stage2,reviewer_notes,manual_label_policy
+1,00005,data\external\TEM-ImageNet-v1.3\image\00005.png,256,256,q1_low,q1_low,pending,pending,,weak labels are not ground truth
+2,02269,data\external\TEM-ImageNet-v1.3\image\02269.png,256,256,q1_low,q1_low,pending,pending,,weak labels are not ground truth
+3,05900,data\external\TEM-ImageNet-v1.3\image\05900.png,256,256,q1_low,q1_low,pending,pending,,weak labels are not ground truth
+4,09435,data\external\TEM-ImageNet-v1.3\image\09435.png,256,256,q2_mid_low,q1_low,pending,pending,,weak labels are not ground truth
+5,06041,data\external\TEM-ImageNet-v1.3\image\06041.png,256,256,q2_mid_low,q1_low,pending,pending,,weak labels are not ground truth
+6,02461,data\external\TEM-ImageNet-v1.3\image\02461.png,256,256,q2_mid_low,q1_low,pending,pending,,weak labels are not ground truth
+7,06510,data\external\TEM-ImageNet-v1.3\image\06510.png,256,256,q3_mid_high,q1_low,pending,pending,,weak labels are not ground truth
+8,13158,data\external\TEM-ImageNet-v1.3\image\13158.png,256,256,q3_mid_high,q1_low,pending,pending,,weak labels are not ground truth
+9,12526,data\external\TEM-ImageNet-v1.3\image\12526.png,256,256,q3_mid_high,q1_low,pending,pending,,weak labels are not ground truth
+10,07674,data\external\TEM-ImageNet-v1.3\image\07674.png,256,256,q4_high,q1_low,pending,pending,,weak labels are not ground truth
+11,13887,data\external\TEM-ImageNet-v1.3\image\13887.png,256,256,q4_high,q1_low,pending,pending,,weak labels are not ground truth
+12,06927,data\external\TEM-ImageNet-v1.3\image\06927.png,256,256,q4_high,q1_low,pending,pending,,weak labels are not ground truth

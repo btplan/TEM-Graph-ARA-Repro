@@ -1,0 +1,166 @@
+{
+  "train": {
+    "accuracy": 0.3333333333333333,
+    "macro_precision": 0.3333333333333333,
+    "macro_recall": 0.3333333333333333,
+    "macro_f1": 0.32720576073428675,
+    "per_class_precision": {
+      "geometry_normal": 0.3333333333333333,
+      "point_distortion_like": 0.3333333333333333,
+      "line_distortion_like": 0.3333333333333333
+    },
+    "per_class_recall": {
+      "geometry_normal": 0.32323232323232326,
+      "point_distortion_like": 0.4484848484848485,
+      "line_distortion_like": 0.22828282828282828
+    },
+    "per_class_f1": {
+      "geometry_normal": 0.3282051282051282,
+      "point_distortion_like": 0.3824289405684755,
+      "line_distortion_like": 0.2709832134292566
+    },
+    "confusion_matrix": [
+      [
+        160,
+        222,
+        113
+      ],
+      [
+        160,
+        222,
+        113
+      ],
+      [
+        160,
+        222,
+        113
+      ]
+    ],
+    "loss": 1.0986131835064101,
+    "label_sources": [
+      "synthetic_geometry_collinear_node_distortion",
+      "synthetic_geometry_original",
+      "synthetic_geometry_single_node_displacement"
+    ]
+  },
+  "val": {
+    "accuracy": 0.3333333333333333,
+    "macro_precision": 0.2222222222222222,
+    "macro_recall": 0.3333333333333333,
+    "macro_f1": 0.25861428438748024,
+    "per_class_precision": {
+      "geometry_normal": 0.3333333333333333,
+      "point_distortion_like": 0.3333333333333333,
+      "line_distortion_like": 0.0
+    },
+    "per_class_recall": {
+      "geometry_normal": 0.32653061224489793,
+      "point_distortion_like": 0.673469387755102,
+      "line_distortion_like": 0.0
+    },
+    "per_class_f1": {
+      "geometry_normal": 0.32989690721649484,
+      "point_distortion_like": 0.4459459459459459,
+      "line_distortion_like": 0.0
+    },
+    "confusion_matrix": [
+      [
+        32,
+        66,
+        0
+      ],
+      [
+        32,
+        66,
+        0
+      ],
+      [
+        32,
+        66,
+        0
+      ]
+    ],
+    "loss": 1.0986123085021973,
+    "label_sources": [
+      "synthetic_geometry_collinear_node_distortion",
+      "synthetic_geometry_original",
+      "synthetic_geometry_single_node_displacement"
+    ]
+  },
+  "test": {
+    "accuracy": 0.3333333333333333,
+    "macro_precision": 0.1111111111111111,
+    "macro_recall": 0.3333333333333333,
+    "macro_f1": 0.16666666666666666,
+    "per_class_precision": {
+      "geometry_normal": 0.0,
+      "point_distortion_like": 0.0,
+      "line_distortion_like": 0.3333333333333333
+    },
+    "per_class_recall": {
+      "geometry_normal": 0.0,
+      "point_distortion_like": 0.0,
+      "line_distortion_like": 1.0
+    },
+    "per_class_f1": {
+      "geometry_normal": 0.0,
+      "point_distortion_like": 0.0,
+      "line_distortion_like": 0.5
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        241
+      ],
+      [
+        0,
+        0,
+        241
+      ],
+      [
+        0,
+        0,
+        241
+      ]
+    ],
+    "loss": 1.0986254414747034,
+    "label_sources": [
+      "synthetic_geometry_collinear_node_distortion",
+      "synthetic_geometry_original",
+      "synthetic_geometry_single_node_displacement"
+    ]
+  },
+  "label_policy": {
+    "dataset": "geometry_sensitive_synthetic",
+    "geometry_normal": "synthetic_geometry_original_not_expert_ground_truth",
+    "point_distortion_like": "synthetic_single_node_coordinate_displacement",
+    "line_distortion_like": "synthetic_collinear_node_coordinate_distortion"
+  },
+  "dataset_checks": {
+    "n_samples": 2502,
+    "n_parents": 834,
+    "label_counts": {
+      "geometry_normal": 834,
+      "point_distortion_like": 834,
+      "line_distortion_like": 834
+    },
+    "split_counts": {
+      "test": 723,
+      "train": 1485,
+      "val": 294
+    },
+    "feature_unchanged_check_pass": true,
+    "edge_index_unchanged_check_pass": true,
+    "node_edge_leakage_possible": false,
+    "missing_labels": [],
+    "min_variants_per_parent": 3
+  },
+  "model_name": "egnn_without_coords",
+  "use_coords": false,
+  "best_epoch": 32,
+  "class_weight_note": "balanced_no_class_weights",
+  "n_train": 1485,
+  "n_val": 294,
+  "n_test": 723
+}

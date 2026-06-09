@@ -1,0 +1,25 @@
+seed: 42
+inputs:
+  selected_images_csv: outputs/stage1/selected_images.csv
+  images_dir: data/selected_raw/images
+  position_dir: data/selected_raw/position
+  positionRadius_dir: data/selected_raw/positionRadius
+  centers_dir: outputs/stage2/position_centers
+outputs:
+  stage2b_dir: outputs/stage2b
+  overlays_dir: outputs/stage2b/alignment_overlays
+  alignment_scores_csv: outputs/stage2b/alignment_scores.csv
+  position_file_preview_csv: outputs/stage2b/position_file_preview.csv
+  report_md: outputs/stage2b/stage2b_alignment_report.md
+diagnostic:
+  local_radius: 3
+  random_points: 512
+  max_overlay_points: 500
+  min_decisive_score: 8.0
+  min_in_bounds_fraction: 0.85
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  skills:
+    atom_localization: ara/SKILLS/atom-localization/SKILL.md

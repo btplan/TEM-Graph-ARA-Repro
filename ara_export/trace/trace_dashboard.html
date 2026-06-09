@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ARA Trace Dashboard - TEM Graph EGNN Reproduction</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; margin: 28px; background: #fbfaf6; color: #1d1b16; }
+    h1, h2 { color: #17324d; }
+    code { background: #eee8d8; padding: 2px 4px; border-radius: 3px; }
+    table { border-collapse: collapse; width: 100%; margin: 14px 0 28px; font-size: 13px; }
+    th, td { border: 1px solid #c8c0aa; padding: 7px 9px; vertical-align: top; }
+    th { background: #efe7d0; }
+    .valid { background: #e9f6e9; }
+    .invalid { background: #fdecec; }
+    .diagnostic { background: #eaf2ff; }
+    .failure { background: #fff3df; }
+    .claim-can { color: #1b6e2b; font-weight: bold; }
+    .claim-cannot { color: #9b1c1c; font-weight: bold; }
+    .pipeline { font-size: 14px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <h1>ARA Trace Dashboard</h1>
+  <p>This dashboard summarizes the current agent-native research trace for the TEM Graph EGNN engineering reproduction. It is a local browsing view, not a new experiment.</p>
+
+  <h2>Current Valid Pipeline</h2>
+  <p class="pipeline">
+    <code>outputs/stage1/selected_images.csv</code> →
+    <code>outputs/stage2c/corrected_centers</code> →
+    <code>outputs/stage3_corrected/graphs</code> →
+    <code>outputs/stage4/graph_samples</code> →
+    <code>outputs/stage5/synthetic labels</code> →
+    <code>outputs/stage6 / outputs/stage6b diagnostics</code> →
+    <code>outputs/stage7_geometry/geometry labels</code> →
+    <code>outputs/stage8b enhanced EGNN</code>
+  </p>
+
+  <h2>Invalidated / Superseded Pipeline</h2>
+  <ul>
+    <li><code>outputs/stage2/position_centers</code>: superseded because it used raw_xy coordinate parsing.</li>
+    <li><code>outputs/stage3</code>: invalidated because it was built from wrong raw_xy centers.</li>
+    <li><code>outputs/stage6</code>: retained only as intensity synthetic task failure evidence.</li>
+    <li><code>outputs/stage8_geometry_egnn</code>: retained only as original coordinate-injection failure evidence, not proof that coordinates are useless.</li>
+  </ul>
+
+  <h2>Stage Nodes</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Title</th><th>Status</th><th>Inputs</th><th>Outputs</th><th>Failures</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr class="valid"><td>Stage 1</td><td>TEM ImageNet inventory and candidate selection</td><td>completed</td><td>TEM ImageNet v1.3</td><td>selected_images.csv, contact sheets, stage1 summary</td><td>F001, F002</td><td><a href="../../outputs/stage1/stage1_summary.md">stage1 summary</a></td></tr>
+      <tr class="invalid"><td>Stage 2</td><td>raw_xy position centers</td><td>superseded</td><td>selected_images.csv, position files</td><td>outputs/stage2/position_centers</td><td>F003</td><td><a href="../../outputs/stage2b/stage2b_alignment_report.md">Stage 2b report</a></td></tr>
+      <tr class="diagnostic"><td>Stage 2b</td><td>position alignment diagnostic</td><td>completed</td><td>raw_xy overlays</td><td>alignment scores and overlay comparisons</td><td>F003, F004</td><td><a href="../../outputs/stage2b/stage2b_alignment_report.md">alignment report</a></td></tr>
+      <tr class="valid"><td>Stage 2c</td><td>swapped_yx corrected centers</td><td>completed</td><td>selected position files</td><td>corrected centers and overlays</td><td>F004</td><td><a href="../../outputs/stage2c/stage2c_summary.md">Stage 2c summary</a></td></tr>
+      <tr class="valid"><td>Stage 3 corrected</td><td>Delaunay graph construction</td><td>completed</td><td>corrected centers</td><td>corrected graphs and graph stats</td><td>F005</td><td><a href="../../outputs/stage3_corrected/stage3_corrected_summary.md">Stage 3 summary</a></td></tr>
+      <tr class="failure"><td>Stage 3c</td><td>manual graph topology QA</td><td>completed</td><td>corrected graph overlays</td><td>manual_graph_qa.csv</td><td>F006, F007</td><td><a href="../../outputs/stage3_corrected/manual_graph_qa.csv">manual QA</a></td></tr>
+      <tr class="valid"><td>Stage 4</td><td>graph sample extraction</td><td>completed</td><td>corrected graphs</td><td>958 graph samples; 834 main samples</td><td></td><td><a href="../evidence/metrics/graph_samples_summary.csv">graph summary</a></td></tr>
+      <tr class="valid"><td>Stage 5</td><td>intensity synthetic labels</td><td>completed</td><td>Stage 4 graph samples</td><td>2502 balanced synthetic samples</td><td></td><td><a href="../evidence/metrics/synthetic_dataset_summary.csv">synthetic summary</a></td></tr>
+      <tr class="failure"><td>Stage 6</td><td>EGNN intensity task</td><td>completed / failure evidence</td><td>Stage 5 synthetic labels</td><td>EGNN metrics; normal_f1=0</td><td>F008</td><td><a href="../../outputs/stage6b/stage6b_diagnostic_report.md">Stage 6b diagnostic</a></td></tr>
+      <tr class="diagnostic"><td>Stage 6b</td><td>domain shift diagnostic</td><td>completed</td><td>Stage 5/6 outputs</td><td>per-image metrics and failure cases</td><td>F008</td><td><a href="../evidence/metrics/per_image_metrics.csv">per-image metrics</a></td></tr>
+      <tr class="valid"><td>Stage 7</td><td>geometry synthetic labels</td><td>completed</td><td>Stage 4 graph samples</td><td>2502 geometry synthetic samples</td><td></td><td><a href="../evidence/metrics/geometry_dataset_summary.csv">geometry summary</a></td></tr>
+      <tr class="failure"><td>Stage 8</td><td>original geometry EGNN</td><td>completed / negative result</td><td>Stage 7 geometry labels</td><td>near-random metrics</td><td>F009</td><td><a href="../evidence/metrics/geometry_egnn_ablation_summary.csv">Stage 8 metrics</a></td></tr>
+      <tr class="valid"><td>Stage 8b</td><td>enhanced coordinate diagnostic</td><td>completed</td><td>Stage 7/8 outputs</td><td>statistics baseline and enhanced EGNN</td><td>F009, F010</td><td><a href="../../outputs/stage8b/stage8b_final_diagnostic_report.md">Stage 8b report</a></td></tr>
+      <tr class="valid"><td>Stage 9</td><td>report and ARA trace</td><td>completed</td><td>all ARA evidence</td><td>reports and failure registry</td><td>F001-F010</td><td><a href="../PAPER.md">PAPER.md</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Failure Summary</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Stage</th><th>Symptom</th><th>Root Cause</th><th>Fix / Decision</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>F001</td><td>Stage 1</td><td>sandbox command execution instability</td><td>managed Windows sandbox occasionally failed to spawn commands</td><td>rerun approved commands and record honestly</td><td>mitigated</td></tr>
+      <tr><td>F002</td><td>Stage 1</td><td>v1 candidates blurry/noisy</td><td>candidate ranking did not filter atom-column visibility enough</td><td>re-screen v2 and manually accept 12 candidates</td><td>fixed</td></tr>
+      <tr><td>F003</td><td>Stage 2</td><td>position overlay misalignment</td><td>raw_xy coordinate interpretation wrong</td><td>run Stage 2b alignment diagnostic</td><td>superseded</td></tr>
+      <tr><td>F004</td><td>Stage 2b</td><td>second overlay best</td><td>position file behaves like row,column / y,x</td><td>adopt swapped_yx in Stage 2c</td><td>fixed</td></tr>
+      <tr><td>F005</td><td>Stage 3</td><td>old Delaunay graph invalid</td><td>built from raw_xy centers</td><td>rebuild corrected Stage 3</td><td>invalidated</td></tr>
+      <tr><td>F006</td><td>Stage 3c</td><td>13825 chain-like graph</td><td>row-only topology</td><td>train_candidate=false; QA-only</td><td>mitigated</td></tr>
+      <tr><td>F007</td><td>Stage 3c</td><td>08092 sparse/pairwise graph</td><td>no clear 2D neighbor graph</td><td>train_candidate=false; QA-only</td><td>mitigated</td></tr>
+      <tr><td>F008</td><td>Stage 6</td><td>normal_f1=0</td><td>intensity/domain shift</td><td>retain as failure evidence; create geometry task</td><td>diagnosed</td></tr>
+      <tr><td>F009</td><td>Stage 8</td><td>geometry EGNN near random</td><td>coordinate injection too weak</td><td>run Stage 8b enhanced diagnostic</td><td>diagnosed</td></tr>
+      <tr><td>F010</td><td>Stage 8b</td><td>coordinate input needed enhancement</td><td>Stage 8 only used squared distance</td><td>use explicit dx/dy/distance/rel_coords</td><td>fixed_for_synthetic_task</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Claims</h2>
+  <p class="claim-can">Can claim:</p>
+  <ul>
+    <li>Engineering chain from TEM ImageNet image to atom centers, corrected graph, graph samples, synthetic labels, and EGNN diagnostics was completed.</li>
+    <li>Position coordinate interpretation was diagnosed and corrected.</li>
+    <li>Geometry synthetic task is separable and enhanced EGNN can use coordinates in that synthetic task.</li>
+    <li>ARA trace artifacts, evidence, claims, skills, and failure registry were produced.</li>
+  </ul>
+  <p class="claim-cannot">Cannot claim:</p>
+  <ul>
+    <li>No real TEM defect recognition claim.</li>
+    <li>No claim that synthetic labels are real vacancy / defect labels.</li>
+    <li>No claim that original-paper real MoS2 vacancy F1 was reproduced.</li>
+    <li>No claim that Stage 8 random-level result proves coordinates are useless.</li>
+  </ul>
+
+  <h2>Key Evidence Links</h2>
+  <ul>
+    <li><a href="../PAPER.md">PAPER.md</a></li>
+    <li><a href="../logic/claims.md">logic/claims.md</a></li>
+    <li><a href="reproduction_trace.md">trace/reproduction_trace.md</a></li>
+    <li><a href="failure_registry.md">trace/failure_registry.md</a></li>
+    <li><a href="../evidence/reports/SUBMISSION_CHECKLIST.md">SUBMISSION_CHECKLIST.md</a></li>
+    <li><a href="../evidence/missing_evidence.md">missing_evidence.md</a></li>
+  </ul>
+</body>
+</html>

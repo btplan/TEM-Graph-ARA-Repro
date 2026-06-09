@@ -1,0 +1,46 @@
+seed: 42
+inputs:
+  geometry_graph_samples_pkl: outputs/stage7_geometry/geometry_graph_samples.pkl
+  geometry_labels_csv: outputs/stage7_geometry/geometry_labels.csv
+  stage8_dir: outputs/stage8_geometry_egnn
+outputs:
+  stage8b_dir: outputs/stage8b
+  geometry_stat_features_csv: outputs/stage8b/geometry_stat_features.csv
+  geometry_stat_by_label_csv: outputs/stage8b/geometry_stat_by_label.csv
+  geometry_stat_distribution_png: outputs/stage8b/geometry_stat_distribution.png
+  geometry_diagnostic_report_md: outputs/stage8b/stage8b_geometry_diagnostic_report.md
+  geometry_stats_baseline_metrics_csv: outputs/stage8b/geometry_stats_baseline_metrics.csv
+  geometry_stats_baseline_confusion_matrix_png: outputs/stage8b/geometry_stats_baseline_confusion_matrix.png
+  final_diagnostic_report_md: outputs/stage8b/stage8b_final_diagnostic_report.md
+  enhanced_ablation_summary_csv: outputs/stage8b/enhanced_geometry_egnn_ablation_summary.csv
+  enhanced_training_curves_png: outputs/stage8b/enhanced_geometry_egnn_training_curves.png
+  enhanced_ablation_barplot_png: outputs/stage8b/enhanced_geometry_egnn_ablation_barplot.png
+model:
+  input_dim: 9
+  hidden_dim: 64
+  n_layers: 3
+  num_classes: 3
+training:
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.01
+  batch_size: 32
+  max_epochs: 200
+  early_stopping_patience: 30
+  scheduler: ReduceLROnPlateau
+  scheduler_patience: 10
+  scheduler_factor: 0.5
+  device: cpu
+  loss: CrossEntropyLoss
+labels:
+  class_names:
+    - geometry_normal
+    - point_distortion_like
+    - line_distortion_like
+ara:
+  exploration_log_path: ara/EXPLORATION_LOG.md
+  evidence_path: ara/EVIDENCE.md
+  task_graph_path: ara/TASK_GRAPH.yaml
+  claims_path: ara/CLAIMS.md
+  skills:
+    egnn_defect_classification: ara/SKILLS/egnn-defect-classification/SKILL.md

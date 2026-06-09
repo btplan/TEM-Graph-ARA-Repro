@@ -1,0 +1,15 @@
+image_id,node_id,x,y,radius,degree,source,transform_name
+06958,1,46.030447,107.231960,22.211243,4,tem_imagenet_position_corrected,swapped_yx
+06958,2,46.030447,46.892181,22.211243,3,tem_imagenet_position_corrected,swapped_yx
+06958,3,106.370225,46.892181,22.211243,3,tem_imagenet_position_corrected,swapped_yx
+06958,4,46.030447,167.571739,22.211243,3,tem_imagenet_position_corrected,swapped_yx
+06958,5,106.370225,167.571739,22.211243,6,tem_imagenet_position_corrected,swapped_yx
+06958,6,106.370225,107.231960,22.211243,6,tem_imagenet_position_corrected,swapped_yx
+06958,7,166.710004,107.231960,22.211243,5,tem_imagenet_position_corrected,swapped_yx
+06958,8,166.710004,46.892181,22.211243,5,tem_imagenet_position_corrected,swapped_yx
+06958,9,227.049783,46.892181,22.211243,2,tem_imagenet_position_corrected,swapped_yx
+06958,10,106.370225,227.911517,22.211243,4,tem_imagenet_position_corrected,swapped_yx
+06958,11,166.710004,227.911517,22.211243,3,tem_imagenet_position_corrected,swapped_yx
+06958,12,166.710004,167.571739,22.211243,6,tem_imagenet_position_corrected,swapped_yx
+06958,13,227.049783,167.571739,22.211243,3,tem_imagenet_position_corrected,swapped_yx
+06958,14,227.049783,107.231960,22.211243,5,tem_imagenet_position_corrected,swapped_yx

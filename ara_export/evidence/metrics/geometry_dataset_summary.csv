@@ -1,0 +1,5 @@
+label,n_samples,n_train,n_val,n_test,label_source,total_parent_samples,total_geometry_samples,skipped_line_distortion_count,class_imbalance_warning,feature_unchanged_check_pass
+geometry_normal,834,495,98,241,synthetic_geometry_original,,,,,
+point_distortion_like,834,495,98,241,synthetic_geometry_single_node_displacement,,,,,
+line_distortion_like,834,495,98,241,synthetic_geometry_collinear_node_distortion,,,,,
+__dataset__,2502,1485,294,723,synthetic_geometry,834,2502,0,,true

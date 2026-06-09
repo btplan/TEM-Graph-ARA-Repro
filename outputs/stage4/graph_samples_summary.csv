@@ -1,0 +1,13 @@
+image_id,n_samples,n_main_train_candidate_samples,mean_sample_nodes,mean_sample_edges,min_sample_nodes,max_sample_nodes,status,train_candidate
+14167,113,113,16.628319,35.628319,9,23,pass,true
+13231,256,256,17.421875,37.421875,7,25,pass,true
+14113,128,128,16.843750,36.101562,9,23,pass,true
+08092,0,0,0.000000,0.000000,0,0,pass,false
+13411,196,196,16.846939,35.897959,7,24,pass,true
+13987,98,98,16.551020,35.551020,9,24,pass,true
+04726,21,0,11.952381,23.809524,9,20,small_graph,false
+00748,8,0,7.500000,13.500000,7,8,very_small_graph,false
+00298,22,0,6.818182,5.818182,3,10,small_graph,false
+08281,43,43,13.790698,28.325581,9,19,pass,true
+13825,59,0,4.389831,3.389831,3,5,pass,false
+06958,14,0,10.285714,19.500000,8,14,small_graph,false
